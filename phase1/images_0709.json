@@ -1,0 +1,6 @@
+{
+        "set_0709/buildroot/Image":        "0xc0000000",
+        "set_0709/buildroot/rootfs.cpio":  "0xc0800000",
+        "set_0709/buildroot/rv32.dtb":     "0xc1000000",
+        "set_0709/emulator/emulator.bin":  "0x20000000"
+}
