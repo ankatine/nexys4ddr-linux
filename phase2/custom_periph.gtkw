@@ -1,0 +1,68 @@
+[*]
+[*] GTKWave Analyzer v3.3.104 (w)1999-2020 BSI
+[*] Wed Nov  4 21:40:15 2026
+[*]
+[dumpfile] "/home/fpga/projects/nexys4ddr-linux/phase2/custom_periph.vcd"
+[dumpfile_mtime] "Wed Nov  4 21:16:20 2026"
+[dumpfile_size] 3638
+[savefile] "/home/fpga/projects/nexys4ddr-linux/phase2/custom_periph.gtkw"
+[timestart] 0
+[size] 2548 1359
+[pos] 32767 32767
+*-5.614379 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 303
+[signals_width] 413
+[sst_expanded] 1
+[sst_vpaned_height] 166
+@22
+CustomPeriph.sys_clk
+CustomPeriph.ctrl_re
+@28
+CustomPeriph.ctrl_storage[1:0]
+CustomPeriph.enable
+CustomPeriph.clear
+@c00022
+CustomPeriph.count[31:0]
+@28
+(0)CustomPeriph.count[31:0]
+(1)CustomPeriph.count[31:0]
+(2)CustomPeriph.count[31:0]
+(3)CustomPeriph.count[31:0]
+(4)CustomPeriph.count[31:0]
+(5)CustomPeriph.count[31:0]
+(6)CustomPeriph.count[31:0]
+(7)CustomPeriph.count[31:0]
+(8)CustomPeriph.count[31:0]
+(9)CustomPeriph.count[31:0]
+(10)CustomPeriph.count[31:0]
+(11)CustomPeriph.count[31:0]
+(12)CustomPeriph.count[31:0]
+(13)CustomPeriph.count[31:0]
+(14)CustomPeriph.count[31:0]
+(15)CustomPeriph.count[31:0]
+(16)CustomPeriph.count[31:0]
+(17)CustomPeriph.count[31:0]
+(18)CustomPeriph.count[31:0]
+(19)CustomPeriph.count[31:0]
+(20)CustomPeriph.count[31:0]
+(21)CustomPeriph.count[31:0]
+(22)CustomPeriph.count[31:0]
+(23)CustomPeriph.count[31:0]
+(24)CustomPeriph.count[31:0]
+(25)CustomPeriph.count[31:0]
+(26)CustomPeriph.count[31:0]
+(27)CustomPeriph.count[31:0]
+(28)CustomPeriph.count[31:0]
+(29)CustomPeriph.count[31:0]
+(30)CustomPeriph.count[31:0]
+(31)CustomPeriph.count[31:0]
+@1401200
+-group_end
+@22
+CustomPeriph.sw_pads[15:0]
+CustomPeriph.regs0[15:0]
+CustomPeriph.regs1[15:0]
+CustomPeriph.switches_status[15:0]
+CustomPeriph.leds_pads[15:0]
+[pattern_trace] 1
+[pattern_trace] 0
