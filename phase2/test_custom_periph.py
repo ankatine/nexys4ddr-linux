@@ -54,6 +54,9 @@ def tb():
     check("clear signal is a 1-cycle pulse", (yield dut.ctrl.fields.clear), 0)
 
     # 5. Clear + enable (0b11): restarts from 0 and counts.
+    #    First let the counter run, so it is NOT already 0.
+    yield from csr_write(dut.ctrl, 0b01)
+    for _ in range(20): yield
     yield from csr_write(dut.ctrl, 0b11)
     for _ in range(4): yield
     v = (yield dut.counter.status)
