@@ -1,0 +1,864 @@
+INFO:SoC:        __   _ __      _  __  
+INFO:SoC:       / /  (_) /____ | |/_/  
+INFO:SoC:      / /__/ / __/ -_)>  <    
+INFO:SoC:     /____/_/\__/\__/_/|_|  
+INFO:SoC:  Build your hardware, easily!
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:Creating SoC... (2026-11-05 03:08:47)
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:FPGA device : xc7a100tcsg324-1.
+INFO:SoC:System clock: 75.000MHz.
+INFO:SoCBusHandler:Creating Bus Handler...
+INFO:SoCBusHandler:32-bit wishbone Bus, 4.0GiB Address Space.
+INFO:SoCBusHandler:Adding reserved Bus Regions...
+INFO:SoCBusHandler:Bus Handler created.
+INFO:SoCCSRHandler:Creating CSR Handler...
+INFO:SoCCSRHandler:32-bit CSR Bus, 32-bit Aligned, 16.0KiB Address Space, 2048B Paging, big Ordering (Up to 32 Locations).
+INFO:SoCCSRHandler:Adding reserved CSRs...
+INFO:SoCCSRHandler:CSR Handler created.
+INFO:SoCIRQHandler:Creating IRQ Handler...
+INFO:SoCIRQHandler:IRQ Handler (up to 32 Locations).
+INFO:SoCIRQHandler:Adding reserved IRQs...
+INFO:SoCIRQHandler:IRQ Handler created.
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:Initial SoC:
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:32-bit wishbone Bus, 4.0GiB Address Space.
+INFO:SoC:32-bit CSR Bus, 32-bit Aligned, 16.0KiB Address Space, 2048B Paging, big Ordering (Up to 32 Locations).
+INFO:SoC:IRQ Handler (up to 32 Locations).
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:Controller ctrl added.
+INFO:SoC:CPU vexriscv_smp added.
+INFO:SoC:CPU vexriscv_smp adding IO Region 0 at 0x80000000 (Size: 0x80000000).
+INFO:SoCBusHandler:io0 Region added at Origin: 0x80000000, Size: 0x80000000, Mode:  RW, Cached: False, Linker: False.
+INFO:SoC:CPU vexriscv_smp overriding sram mapping from 0x01000000 to 0x10000000.
+INFO:SoC:CPU vexriscv_smp setting reset address to 0x00000000.
+INFO:SoC:CPU vexriscv_smp adding Bus Master(s).
+INFO:SoCBusHandler:cpu_bus0 added as Bus Master.
+INFO:SoC:CPU vexriscv_smp adding Interrupt(s).
+INFO:SoCIRQHandler:noirq IRQ added at Location 0.
+INFO:SoC:CPU vexriscv_smp adding SoC components.
+INFO:SoCCSRHandler:uart CSR added at Location 2.
+INFO:SoCCSRHandler:timer0 CSR added at Location 3.
+INFO:SoCBusHandler:opensbi Region added at Origin: 0x40f00000, Size: 0x00080000, Mode:  RW, Cached:  True, Linker:  True.
+INFO:SoCBusHandler:plic Region added at Origin: 0xf0c00000, Size: 0x00400000, Mode:  RW, Cached: False, Linker: False.
+INFO:SoCBusHandler:plic added as Bus Slave.
+INFO:SoCBusHandler:clint Region added at Origin: 0xf0010000, Size: 0x00010000, Mode:  RW, Cached: False, Linker: False.
+INFO:SoCBusHandler:clint added as Bus Slave.
+INFO:SoCBusHandler:rom Region added at Origin: 0x00000000, Size: 0x00010000, Mode:  RX, Cached:  True, Linker: False.
+INFO:SoCBusHandler:rom added as Bus Slave.
+INFO:SoC:RAM rom added Origin: 0x00000000, Size: 0x00010000, Mode:  RX, Cached:  True, Linker: False.
+INFO:SoCRegion:Region size rounded internally from 0x00001800 to 0x00002000.
+INFO:SoCBusHandler:sram Region added at Origin: 0x10000000, Size: 0x00001800, Mode: RWX, Cached:  True, Linker: False.
+INFO:SoCBusHandler:sram added as Bus Slave.
+INFO:SoC:RAM sram added Origin: 0x10000000, Size: 0x00001800, Mode: RWX, Cached:  True, Linker: False.
+INFO:SoCIRQHandler:uart IRQ allocated at Location 1.
+INFO:SoCIRQHandler:timer0 IRQ allocated at Location 2.
+INFO:SoCBusHandler:main_ram Region added at Origin: 0x40000000, Size: 0x08000000, Mode: RWX, Cached:  True, Linker: False.
+INFO:SoCBusHandler:main_ram added as Bus Slave.
+INFO:SoCBusHandler:Allocating IO Region of size 0x00002000...
+INFO:SoCBusHandler:ethmac Region allocated at Origin: 0x80000000, Size: 0x00002000, Mode:  RW, Cached: False, Linker:  True.
+INFO:SoCBusHandler:ethmac_rx Region added at Origin: 0x80000000, Size: 0x00001000, Mode:   R, Cached: False, Linker: False.
+INFO:SoCBusHandler:ethmac_rx added as Bus Slave.
+INFO:SoCBusHandler:ethmac_tx Region added at Origin: 0x80001000, Size: 0x00001000, Mode:  RW, Cached: False, Linker: False.
+INFO:SoCBusHandler:ethmac_tx added as Bus Slave.
+INFO:SoCIRQHandler:ethmac IRQ allocated at Location 3.
+INFO:SoCBusHandler:sdcard_block2mem added as Bus Master.
+INFO:SoCBusHandler:sdcard_mem2block added as Bus Master.
+INFO:SoCIRQHandler:sdcard IRQ allocated at Location 4.
+INFO:SoC:CSR Bridge csr added.
+INFO:SoCBusHandler:csr Region added at Origin: 0xf0000000, Size: 0x00010000, Mode:  RW, Cached: False, Linker: False.
+INFO:SoCBusHandler:csr added as Bus Slave.
+INFO:SoCCSRHandler:csr added as CSR Master.
+INFO:SoCBusHandler:Interconnect: InterconnectShared (3 <-> 8).
+INFO:SoCCSRHandler:ctrl CSR allocated at Location 0.
+INFO:SoCCSRHandler:custom_periph CSR allocated at Location 1.
+INFO:SoCCSRHandler:ddrphy CSR allocated at Location 4.
+INFO:SoCCSRHandler:ethmac CSR allocated at Location 5.
+INFO:SoCCSRHandler:ethphy CSR allocated at Location 6.
+INFO:SoCCSRHandler:identifier_mem CSR allocated at Location 7.
+INFO:SoCCSRHandler:sdcard CSR allocated at Location 8.
+INFO:SoCCSRHandler:sdram CSR allocated at Location 9.
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:Finalized SoC:
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:32-bit wishbone Bus, 4.0GiB Address Space.
+IO Regions: (1)
+io0                 : Origin: 0x80000000, Size: 0x80000000, Mode:  RW, Cached: False, Linker: False
+Bus Regions: (10)
+rom                 : Origin: 0x00000000, Size: 0x00010000, Mode:  RX, Cached:  True, Linker: False
+sram                : Origin: 0x10000000, Size: 0x00001800, Mode: RWX, Cached:  True, Linker: False
+main_ram            : Origin: 0x40000000, Size: 0x08000000, Mode: RWX, Cached:  True, Linker: False
+opensbi             : Origin: 0x40f00000, Size: 0x00080000, Mode:  RW, Cached:  True, Linker:  True
+ethmac              : Origin: 0x80000000, Size: 0x00002000, Mode:  RW, Cached: False, Linker:  True
+ethmac_rx           : Origin: 0x80000000, Size: 0x00001000, Mode:   R, Cached: False, Linker: False
+ethmac_tx           : Origin: 0x80001000, Size: 0x00001000, Mode:  RW, Cached: False, Linker: False
+csr                 : Origin: 0xf0000000, Size: 0x00010000, Mode:  RW, Cached: False, Linker: False
+clint               : Origin: 0xf0010000, Size: 0x00010000, Mode:  RW, Cached: False, Linker: False
+plic                : Origin: 0xf0c00000, Size: 0x00400000, Mode:  RW, Cached: False, Linker: False
+Bus Masters: (3)
+- cpu_bus0          : rw
+- sdcard_block2mem  : w
+- sdcard_mem2block  : r
+Bus Slaves: (8)
+- plic              : rw
+- clint             : rw
+- rom               : r
+- sram              : rw
+- main_ram          : rw
+- ethmac_rx         : r
+- ethmac_tx         : rw
+- csr               : rw
+INFO:SoC:32-bit CSR Bus, 32-bit Aligned, 16.0KiB Address Space, 2048B Paging, big Ordering (Up to 32 Locations).
+CSR Locations: (10)
+- ctrl           : 0
+- custom_periph  : 1
+- uart           : 2
+- timer0         : 3
+- ddrphy         : 4
+- ethmac         : 5
+- ethphy         : 6
+- identifier_mem : 7
+- sdcard         : 8
+- sdram          : 9
+INFO:SoC:IRQ Handler (up to 32 Locations).
+IRQ Locations: (5)
+- noirq  : 0
+- uart   : 1
+- timer0 : 2
+- ethmac : 3
+- sdcard : 4
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:S7MMCM:Config:
+divclk_divide : 1
+clkout0_freq  : 75.00MHz
+clkout0_divide: 16
+clkout0_phase : 0.00°
+clkout1_freq  : 150.00MHz
+clkout1_divide: 8
+clkout1_phase : 0.00°
+clkout2_freq  : 150.00MHz
+clkout2_divide: 8
+clkout2_phase : 90.00°
+clkout3_freq  : 200.00MHz
+clkout3_divide: 6
+clkout3_phase : 0.00°
+clkout4_freq  : 50.00MHz
+clkout4_divide: 24
+clkout4_phase : 0.00°
+clkout5_freq  : 40.00MHz
+clkout5_divide: 30
+clkout5_phase : 0.00°
+vco           : 1200.00MHz
+clkfbout_mult : 12
+VexRiscv cluster : VexRiscvLitexSmpCluster_Cc1_Iw32Is4096Iy1_Dw32Ds4096Dy1_ITs4DTs4_Ldw64_Ood_Hb1
+Generating cluster netlist
+[info] welcome to sbt 1.10.0 (Ubuntu Java 11.0.32.1)
+[info] loading settings for project vexriscv-build from plugins.sbt ...
+[info] loading project definition from /home/fpga/projects/pythondata-cpu-vexriscv-smp/pythondata_cpu_vexriscv_smp/verilog/ext/VexRiscv/project
+[info] loading settings for project root from build.sbt ...
+[info] loading settings for project spinalhdl-build from plugin.sbt ...
+[info] loading project definition from /home/fpga/projects/pythondata-cpu-vexriscv-smp/pythondata_cpu_vexriscv_smp/verilog/ext/SpinalHDL/project
+[info] loading settings for project all from build.sbt ...
+[info] set current project to VexRiscv (in build file:/home/fpga/projects/pythondata-cpu-vexriscv-smp/pythondata_cpu_vexriscv_smp/verilog/ext/VexRiscv/)
+[info] running (fork) vexriscv.demo.smp.VexRiscvLitexSmpClusterCmdGen --cpu-count=1 --reset-vector=0 --ibus-width=32 --dbus-width=32 --dcache-size=4096 --icache-size=4096 --dcache-ways=1 --icache-ways=1 --litedram-width=64 --aes-instruction=False --expose-time=False --out-of-order-decoder=True --privileged-debug=False --hardware-breakpoints=1 --wishbone-memory=False --fpu=False --cpu-per-fpu=4 --rvc=False --netlist-name=VexRiscvLitexSmpCluster_Cc1_Iw32Is4096Iy1_Dw32Ds4096Dy1_ITs4DTs4_Ldw64_Ood_Hb1 --netlist-directory=/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/gateware --dtlb-size=4 --itlb-size=4 --jtag-tap=False
+[info] [Runtime] SpinalHDL dev    git head : 002ffd50bca59e0f8b9c74b0d00cac86d8379810
+[info] [Runtime] JVM max memory : 5890.0MiB
+[info] [Runtime] Current date : 2026.11.05 03:08:54
+[info] [Progress] at 0.000 : Elaborate components
+[info] [Progress] at 1.356 : Checks and transforms
+[info] [Progress] at 1.769 : Generate Verilog to /home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/gateware
+[info] [Warning] toplevel/iBridge_logic/io_output_rdata_fifo/fifo/logic_ram : Mem[32*64 bits].readAsync can only be write first into Verilog
+[info] [Warning] toplevel/dBridge_logic/streamFifoLowLatency_3/fifo/logic_ram : Mem[32*72 bits].readAsync can only be write first into Verilog
+[info] [Warning] toplevel/dBridge_logic/io_output_rdata_fifo/fifo/logic_ram : Mem[32*64 bits].readAsync can only be write first into Verilog
+[info] [Warning] toplevel/cores_0_cpu_logic_cpu/RegFilePlugin_regFile : Mem[32*32 bits].readAsync can only be write first into Verilog
+[info] [Warning] toplevel/cores_0_cpu_logic_cpu/RegFilePlugin_regFile : Mem[32*32 bits].readAsync can only be write first into Verilog
+[info] [Warning] 392 signals were pruned. You can call printPruned on the backend report to get more informations.
+[info] [Done] at 2.049
+[success] Total time: 4 s, completed Nov 5, 2026, 3:08:56 AM
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:SoC Hierarchy:
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:
+_SoCLinux
+├── crg (_CRG)
+│    ├── pll (S7MMCM)
+│    │    ├── [BB:FDCE]
+│    │    ├── [BB:FDCE]
+│    │    ├── [BB:FDCE]
+│    │    ├── [BB:FDCE]
+│    │    ├── [BB:FDCE]
+│    │    ├── [BB:FDCE]
+│    │    ├── [BB:FDCE]
+│    │    ├── [BB:FDCE]
+│    │    ├── [BB:MMCME2_ADV]
+│    │    ├── [BB:BUFG]
+│    │    ├── [BB:BUFG]
+│    │    ├── [BB:BUFG]
+│    │    ├── [BB:BUFG]
+│    │    ├── [BB:BUFG]
+│    │    └── [BB:BUFG]
+│    └── idelayctrl (S7IDELAYCTRL)
+│         └── [BB:IDELAYCTRL]
+├── bus (SoCBusHandler)
+│    └── _interconnect (InterconnectShared)
+│         ├── arbiter (Arbiter)
+│         │    └── rr (RoundRobin)
+│         ├── decoder (Decoder)
+│         └── timeout (Timeout)
+│              └── waittimer_0 (WaitTimer) [Gen]
+├── csr (SoCCSRHandler)
+├── irq (SoCIRQHandler)
+├── ctrl (SoCController)
+├── cpu (VexRiscvSMP)
+│    └── [BB:VexRiscvLitexSmpCluster_Cc1_Iw32Is4096Iy1_Dw32Ds4096Dy1_ITs4DTs4_Ldw64_Ood_Hb1]
+├── rom (SRAM)
+├── sram (SRAM)
+├── identifier (Identifier)
+├── uart (UART)
+│    ├── ev (EventManager)
+│    │    ├── eventsourcelevel_0 (EventSourceLevel) [Gen]
+│    │    └── eventsourcelevel_1 (EventSourceLevel) [Gen]
+│    ├── phy (RS232PHY)
+│    │    ├── tx (RS232PHYTX)
+│    │    │    ├── clk_phase_accum (RS232ClkPhaseAccum)
+│    │    │    └── fsm (FSM)
+│    │    └── rx (RS232PHYRX)
+│    │         ├── clk_phase_accum (RS232ClkPhaseAccum)
+│    │         └── fsm (FSM)
+│    ├── tx_fifo (SyncFIFO)
+│    │    └── fifo (SyncFIFOBuffered)
+│    │         └── fifo (SyncFIFO)
+│    └── rx_fifo (SyncFIFO)
+│         └── fifo (SyncFIFOBuffered)
+│              └── fifo (SyncFIFO)
+├── timer0 (Timer)
+│    └── ev (EventManager)
+│         └── eventsourceprocess_0 (EventSourceProcess) [Gen]
+├── ddrphy (A7DDRPHY)
+│    ├── tappeddelayline_0 (TappedDelayLine) [Gen]
+│    ├── dqspattern_0 (DQSPattern) [Gen]
+│    ├── bitslip_0 (BitSlip) [Gen]
+│    ├── bitslip_1 (BitSlip) [Gen]
+│    ├── bitslip_2 (BitSlip) [Gen]
+│    ├── bitslip_3 (BitSlip) [Gen]
+│    ├── tappeddelayline_1 (TappedDelayLine) [Gen]
+│    ├── bitslip_4 (BitSlip) [Gen]
+│    ├── bitslip_5 (BitSlip) [Gen]
+│    ├── bitslip_6 (BitSlip) [Gen]
+│    ├── bitslip_7 (BitSlip) [Gen]
+│    ├── bitslip_8 (BitSlip) [Gen]
+│    ├── bitslip_9 (BitSlip) [Gen]
+│    ├── bitslip_10 (BitSlip) [Gen]
+│    ├── bitslip_11 (BitSlip) [Gen]
+│    ├── bitslip_12 (BitSlip) [Gen]
+│    ├── bitslip_13 (BitSlip) [Gen]
+│    ├── bitslip_14 (BitSlip) [Gen]
+│    ├── bitslip_15 (BitSlip) [Gen]
+│    ├── bitslip_16 (BitSlip) [Gen]
+│    ├── bitslip_17 (BitSlip) [Gen]
+│    ├── bitslip_18 (BitSlip) [Gen]
+│    ├── bitslip_19 (BitSlip) [Gen]
+│    ├── bitslip_20 (BitSlip) [Gen]
+│    ├── bitslip_21 (BitSlip) [Gen]
+│    ├── bitslip_22 (BitSlip) [Gen]
+│    ├── bitslip_23 (BitSlip) [Gen]
+│    ├── bitslip_24 (BitSlip) [Gen]
+│    ├── bitslip_25 (BitSlip) [Gen]
+│    ├── bitslip_26 (BitSlip) [Gen]
+│    ├── bitslip_27 (BitSlip) [Gen]
+│    ├── bitslip_28 (BitSlip) [Gen]
+│    ├── bitslip_29 (BitSlip) [Gen]
+│    ├── bitslip_30 (BitSlip) [Gen]
+│    ├── bitslip_31 (BitSlip) [Gen]
+│    ├── bitslip_32 (BitSlip) [Gen]
+│    ├── bitslip_33 (BitSlip) [Gen]
+│    ├── bitslip_34 (BitSlip) [Gen]
+│    ├── bitslip_35 (BitSlip) [Gen]
+│    ├── tappeddelayline_2 (TappedDelayLine) [Gen]
+│    ├── tappeddelayline_3 (TappedDelayLine) [Gen]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OBUFDS]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:IOBUFDS]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:IOBUFDS]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    └── [BB:OSERDESE2]
+├── sdram (LiteDRAMCore)
+│    ├── dfii (DFIInjector)
+│    │    ├── pi0 (PhaseInjector)
+│    │    └── pi1 (PhaseInjector)
+│    ├── controller (LiteDRAMController)
+│    │    ├── refresher (Refresher)
+│    │    │    ├── timer (RefreshTimer)
+│    │    │    ├── postponer (RefreshPostponer)
+│    │    │    ├── sequencer (RefreshSequencer)
+│    │    │    │    └── refreshexecuter_0 (RefreshExecuter) [Gen]
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_0 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_1 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_2 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_3 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_4 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_5 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_6 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_7 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    └── multiplexer (Multiplexer)
+│    │         ├── choose_cmd (_CommandChooser)
+│    │         │    └── roundrobin_0 (RoundRobin) [Gen]
+│    │         ├── choose_req (_CommandChooser)
+│    │         │    └── roundrobin_0 (RoundRobin) [Gen]
+│    │         ├── _steerer_0 (_Steerer) [Gen]
+│    │         ├── trrdcon (tXXDController)
+│    │         ├── tfawcon (tFAWController)
+│    │         ├── tccdcon (tXXDController)
+│    │         ├── twtrcon (tXXDController)
+│    │         └── fsm (FSM)
+│    └── crossbar (LiteDRAMCrossbar)
+│         ├── roundrobin_0 (RoundRobin) [Gen]
+│         ├── roundrobin_1 (RoundRobin) [Gen]
+│         ├── roundrobin_2 (RoundRobin) [Gen]
+│         ├── roundrobin_3 (RoundRobin) [Gen]
+│         ├── roundrobin_4 (RoundRobin) [Gen]
+│         ├── roundrobin_5 (RoundRobin) [Gen]
+│         ├── roundrobin_6 (RoundRobin) [Gen]
+│         └── roundrobin_7 (RoundRobin) [Gen]
+├── converter_0 (Converter) [Gen]
+│    └── upconverter_0 (UpConverter) [Gen]
+├── wishbone_bridge (LiteDRAMWishbone2Native)
+│    └── fsm (FSM)
+├── ethphy (LiteEthPHYRMII)
+│    ├── crg (LiteEthPHYRMIICRG)
+│    │    └── hw_reset (LiteEthPHYHWReset)
+│    ├── tx (LiteEthPHYRMIITX)
+│    │    ├── timer (LiteEthPHYRMIITimer)
+│    │    └── converter (Converter)
+│    │         └── _downconverter_0 (_DownConverter) [Gen]
+│    ├── rx (LiteEthPHYRMIIRX)
+│    │    ├── timer (LiteEthPHYRMIITimer)
+│    │    ├── converter (Converter)
+│    │    │    └── _upconverter_0 (_UpConverter) [Gen]
+│    │    ├── delay (Delay)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── buffer_1 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    └── pipeline_0 (Pipeline) [Gen]
+│    │    └── speed_detect (LiteEthPHYRMIISpeedDetect)
+│    │         └── fsm (FSM)
+│    └── mdio (LiteEthPHYMDIO)
+├── ethmac (LiteEthMAC)
+│    ├── core (LiteEthMACCore)
+│    │    ├── tx_datapath (TXDatapath)
+│    │    │    ├── clockdomaincrossing_0 (ClockDomainCrossing) [Gen]
+│    │    │    │    └── asyncfifo_0 (AsyncFIFO) [Gen]
+│    │    │    │         └── fifo (AsyncFIFO)
+│    │    │    │              ├── graycounter_0 (GrayCounter) [Gen]
+│    │    │    │              └── graycounter_1 (GrayCounter) [Gen]
+│    │    │    ├── strideconverter_0 (StrideConverter) [Gen]
+│    │    │    │    └── converter_0 (Converter) [Gen]
+│    │    │    │         └── _downconverter_0 (_DownConverter) [Gen]
+│    │    │    ├── liteethmacpaddinginserter_0 (LiteEthMACPaddingInserter) [Gen]
+│    │    │    │    └── fsm (FSM)
+│    │    │    ├── liteethmaccrc32inserter_0 (LiteEthMACCRC32Inserter) [Gen]
+│    │    │    │    ├── crc (LiteEthMACCRC32)
+│    │    │    │    │    └── liteethmaccrcengine_0 (LiteEthMACCRCEngine) [Gen]
+│    │    │    │    ├── fsm (FSM)
+│    │    │    │    └── buffer_0 (Buffer) [Gen]
+│    │    │    │         ├── pipe_valid (PipeValid)
+│    │    │    │         └── pipeline (Pipeline)
+│    │    │    ├── liteethmacpreambleinserter_0 (LiteEthMACPreambleInserter) [Gen]
+│    │    │    │    └── fsm (FSM)
+│    │    │    ├── liteethmacgap_0 (LiteEthMACGap) [Gen]
+│    │    │    │    └── fsm (FSM)
+│    │    │    └── pipeline_0 (Pipeline) [Gen]
+│    │    └── rx_datapath (RXDatapath)
+│    │         ├── liteethmacpreamblechecker_0 (LiteEthMACPreambleChecker) [Gen]
+│    │         │    └── fsm (FSM)
+│    │         ├── pulsesynchronizer_0 (PulseSynchronizer) [Gen]
+│    │         ├── liteethmaccrc32checker_0 (LiteEthMACCRC32Checker) [Gen]
+│    │         │    ├── crc (LiteEthMACCRC32Check)
+│    │         │    │    └── engine (LiteEthMACCRCEngine)
+│    │         │    ├── fifo (SyncFIFO)
+│    │         │    │    └── fifo (SyncFIFO)
+│    │         │    ├── fsm (FSM)
+│    │         │    └── buffer_0 (Buffer) [Gen]
+│    │         │         ├── pipe_valid (PipeValid)
+│    │         │         └── pipeline (Pipeline)
+│    │         ├── pulsesynchronizer_1 (PulseSynchronizer) [Gen]
+│    │         ├── liteethmacpaddingchecker_0 (LiteEthMACPaddingChecker) [Gen]
+│    │         ├── strideconverter_0 (StrideConverter) [Gen]
+│    │         │    └── converter_0 (Converter) [Gen]
+│    │         │         └── _upconverter_0 (_UpConverter) [Gen]
+│    │         ├── clockdomaincrossing_0 (ClockDomainCrossing) [Gen]
+│    │         │    └── asyncfifo_0 (AsyncFIFO) [Gen]
+│    │         │         └── fifo (AsyncFIFO)
+│    │         │              ├── graycounter_0 (GrayCounter) [Gen]
+│    │         │              └── graycounter_1 (GrayCounter) [Gen]
+│    │         └── pipeline_0 (Pipeline) [Gen]
+│    ├── interface (LiteEthMACWishboneInterface)
+│    │    ├── sram (LiteEthMACSRAM)
+│    │    │    ├── writer (LiteEthMACSRAMWriter)
+│    │    │    │    ├── ev (EventManager)
+│    │    │    │    │    └── eventsourcelevel_0 (EventSourceLevel) [Gen]
+│    │    │    │    ├── packet (LiteEthMACPacketWriter)
+│    │    │    │    │    └── fsm (FSM)
+│    │    │    │    └── stat_fifo (SyncFIFO)
+│    │    │    │         └── fifo (SyncFIFO)
+│    │    │    ├── reader (LiteEthMACSRAMReader)
+│    │    │    │    ├── ev (EventManager)
+│    │    │    │    │    └── eventsourcepulse_0 (EventSourcePulse) [Gen]
+│    │    │    │    ├── packet (LiteEthMACPacketReader)
+│    │    │    │    │    └── fsm (FSM)
+│    │    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    │    └── fifo (SyncFIFO)
+│    │    │    │    └── fsm (FSM)
+│    │    │    └── ev (SharedIRQ)
+│    │    ├── sram_0 (SRAM) [Gen]
+│    │    ├── sram_1 (SRAM) [Gen]
+│    │    ├── decoder_0 (Decoder) [Gen]
+│    │    ├── sram_2 (SRAM) [Gen]
+│    │    ├── sram_3 (SRAM) [Gen]
+│    │    └── decoder_1 (Decoder) [Gen]
+│    └── ev (SharedIRQ)
+├── sdcard (LiteSDCard)
+│    ├── phy (SDPHY)
+│    │    ├── clocker (SDPHYClocker)
+│    │    ├── init (SDPHYInit)
+│    │    │    └── fsm (FSM)
+│    │    ├── cmdw (SDPHYCMDW)
+│    │    │    └── fsm (FSM)
+│    │    ├── cmdr (SDPHYCMDR)
+│    │    │    ├── cmdr (SDPHYR)
+│    │    │    │    ├── converter (Converter)
+│    │    │    │    │    └── _upconverter_0 (_UpConverter) [Gen]
+│    │    │    │    └── buf (Buffer)
+│    │    │    │         ├── pipe_valid (PipeValid)
+│    │    │    │         └── pipeline (Pipeline)
+│    │    │    └── fsm (FSM)
+│    │    ├── dataw (SDPHYDATAW)
+│    │    │    ├── crc (SDPHYR)
+│    │    │    │    ├── converter (Converter)
+│    │    │    │    │    └── _upconverter_0 (_UpConverter) [Gen]
+│    │    │    │    └── buf (Buffer)
+│    │    │    │         ├── pipe_valid (PipeValid)
+│    │    │    │         └── pipeline (Pipeline)
+│    │    │    ├── crc16 (CRC16)
+│    │    │    │    ├── crc_0 (CRC) [Gen]
+│    │    │    │    ├── crc_1 (CRC) [Gen]
+│    │    │    │    ├── crc_2 (CRC) [Gen]
+│    │    │    │    └── crc_3 (CRC) [Gen]
+│    │    │    └── fsm (FSM)
+│    │    ├── datar (SDPHYDATAR)
+│    │    │    ├── crc16 (CRC16)
+│    │    │    │    ├── crc_0 (CRC) [Gen]
+│    │    │    │    ├── crc_1 (CRC) [Gen]
+│    │    │    │    ├── crc_2 (CRC) [Gen]
+│    │    │    │    └── crc_3 (CRC) [Gen]
+│    │    │    ├── datar_1x (SDPHYR)
+│    │    │    │    ├── converter (Converter)
+│    │    │    │    │    └── _upconverter_0 (_UpConverter) [Gen]
+│    │    │    │    └── buf (Buffer)
+│    │    │    │         ├── pipe_valid (PipeValid)
+│    │    │    │         └── pipeline (Pipeline)
+│    │    │    ├── datar_4x (SDPHYR)
+│    │    │    │    ├── converter (Converter)
+│    │    │    │    │    └── _upconverter_0 (_UpConverter) [Gen]
+│    │    │    │    └── buf (Buffer)
+│    │    │    │         ├── pipe_valid (PipeValid)
+│    │    │    │         └── pipeline (Pipeline)
+│    │    │    └── fsm (FSM)
+│    │    └── io (SDPHYIOGen)
+│    ├── core (SDCore)
+│    │    ├── crc7_inserter (CRC)
+│    │    ├── data_read_fifo (SyncFIFO)
+│    │    │    └── fifo (SyncFIFO)
+│    │    └── fsm (FSM)
+│    ├── block2mem (SDBlock2MemDMA)
+│    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    └── fifo (SyncFIFOBuffered)
+│    │    │         └── fifo (SyncFIFO)
+│    │    ├── converter_0 (Converter) [Gen]
+│    │    │    └── _upconverter_0 (_UpConverter) [Gen]
+│    │    └── dma (WishboneDMAWriter)
+│    │         └── fsm (FSM)
+│    ├── mem2block (SDMem2BlockDMA)
+│    │    ├── dma (WishboneDMAReader)
+│    │    │    ├── fifo (SyncFIFO)
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    └── fsm (FSM)
+│    │    ├── converter_0 (Converter) [Gen]
+│    │    │    └── _downconverter_0 (_DownConverter) [Gen]
+│    │    └── syncfifo_0 (SyncFIFO) [Gen]
+│    │         └── fifo (SyncFIFOBuffered)
+│    │              └── fifo (SyncFIFO)
+│    └── ev (EventManager)
+│         ├── eventsourcepulse_0 (EventSourcePulse) [Gen]
+│         ├── eventsourcepulse_1 (EventSourcePulse) [Gen]
+│         ├── eventsourcepulse_2 (EventSourcePulse) [Gen]
+│         ├── eventsourcelevel_0 (EventSourceLevel) [Gen]
+│         └── eventsourcelevel_1 (EventSourceLevel) [Gen]
+├── custom_periph (CustomPeriph)
+├── csr_bridge (Wishbone2CSR)
+│    └── fsm (FSM)
+├── csr_bankarray (CSRBankArray)
+│    ├── csrbank_0 (CSRBank) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    └── csrstatus_0 (CSRStatus) [Gen]
+│    ├── csrbank_1 (CSRBank) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstatus_0 (CSRStatus) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    └── csrstatus_1 (CSRStatus) [Gen]
+│    ├── csrbank_2 (CSRBank) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    ├── csrstorage_2 (CSRStorage) [Gen]
+│    │    ├── csrstorage_3 (CSRStorage) [Gen]
+│    │    ├── csrstorage_4 (CSRStorage) [Gen]
+│    │    └── csrstorage_5 (CSRStorage) [Gen]
+│    ├── csrbank_3 (CSRBank) [Gen]
+│    │    ├── csrstatus_0 (CSRStatus) [Gen]
+│    │    ├── csrstatus_1 (CSRStatus) [Gen]
+│    │    ├── csrstatus_2 (CSRStatus) [Gen]
+│    │    ├── csrstatus_3 (CSRStatus) [Gen]
+│    │    ├── csrstatus_4 (CSRStatus) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstatus_5 (CSRStatus) [Gen]
+│    │    ├── csrstatus_6 (CSRStatus) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    ├── csrstorage_2 (CSRStorage) [Gen]
+│    │    ├── csrstatus_7 (CSRStatus) [Gen]
+│    │    ├── csrstatus_8 (CSRStatus) [Gen]
+│    │    ├── csrstorage_3 (CSRStorage) [Gen]
+│    │    ├── csrstatus_9 (CSRStatus) [Gen]
+│    │    ├── csrstatus_10 (CSRStatus) [Gen]
+│    │    └── csrstatus_11 (CSRStatus) [Gen]
+│    ├── csrbank_4 (CSRBank) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    └── csrstatus_0 (CSRStatus) [Gen]
+│    ├── sram_0 (SRAM) [Gen]
+│    ├── csrbank_5 (CSRBank) [Gen]
+│    │    ├── csrstatus_0 (CSRStatus) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    ├── csrstatus_1 (CSRStatus) [Gen]
+│    │    ├── csrstorage_2 (CSRStorage) [Gen]
+│    │    ├── csrstorage_3 (CSRStorage) [Gen]
+│    │    ├── csrstorage_4 (CSRStorage) [Gen]
+│    │    ├── csrstorage_5 (CSRStorage) [Gen]
+│    │    ├── csrstorage_6 (CSRStorage) [Gen]
+│    │    ├── csrstatus_2 (CSRStatus) [Gen]
+│    │    ├── csrstatus_3 (CSRStatus) [Gen]
+│    │    ├── csrstatus_4 (CSRStatus) [Gen]
+│    │    ├── csrstorage_7 (CSRStorage) [Gen]
+│    │    ├── csrstorage_8 (CSRStorage) [Gen]
+│    │    ├── csrstorage_9 (CSRStorage) [Gen]
+│    │    ├── csrstorage_10 (CSRStorage) [Gen]
+│    │    ├── csrstorage_11 (CSRStorage) [Gen]
+│    │    ├── csrstatus_5 (CSRStatus) [Gen]
+│    │    ├── csrstorage_12 (CSRStorage) [Gen]
+│    │    ├── csrstatus_6 (CSRStatus) [Gen]
+│    │    ├── csrstatus_7 (CSRStatus) [Gen]
+│    │    ├── csrstorage_13 (CSRStorage) [Gen]
+│    │    ├── csrstorage_14 (CSRStorage) [Gen]
+│    │    ├── csrstorage_15 (CSRStorage) [Gen]
+│    │    ├── csrstatus_8 (CSRStatus) [Gen]
+│    │    ├── csrstorage_16 (CSRStorage) [Gen]
+│    │    ├── csrstatus_9 (CSRStatus) [Gen]
+│    │    ├── csrstatus_10 (CSRStatus) [Gen]
+│    │    ├── csrstatus_11 (CSRStatus) [Gen]
+│    │    ├── csrstatus_12 (CSRStatus) [Gen]
+│    │    └── csrstorage_17 (CSRStorage) [Gen]
+│    ├── csrbank_6 (CSRBank) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    ├── csrstorage_2 (CSRStorage) [Gen]
+│    │    ├── csrstorage_3 (CSRStorage) [Gen]
+│    │    ├── csrstorage_4 (CSRStorage) [Gen]
+│    │    ├── csrstatus_0 (CSRStatus) [Gen]
+│    │    ├── csrstorage_5 (CSRStorage) [Gen]
+│    │    ├── csrstorage_6 (CSRStorage) [Gen]
+│    │    ├── csrstorage_7 (CSRStorage) [Gen]
+│    │    ├── csrstorage_8 (CSRStorage) [Gen]
+│    │    └── csrstatus_1 (CSRStatus) [Gen]
+│    ├── csrbank_7 (CSRBank) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    ├── csrstorage_2 (CSRStorage) [Gen]
+│    │    ├── csrstorage_3 (CSRStorage) [Gen]
+│    │    ├── csrstatus_0 (CSRStatus) [Gen]
+│    │    ├── csrstatus_1 (CSRStatus) [Gen]
+│    │    ├── csrstatus_2 (CSRStatus) [Gen]
+│    │    └── csrstorage_4 (CSRStorage) [Gen]
+│    └── csrbank_8 (CSRBank) [Gen]
+│         ├── csrstatus_0 (CSRStatus) [Gen]
+│         ├── csrstatus_1 (CSRStatus) [Gen]
+│         ├── csrstatus_2 (CSRStatus) [Gen]
+│         ├── csrstatus_3 (CSRStatus) [Gen]
+│         ├── csrstorage_0 (CSRStorage) [Gen]
+│         ├── csrstatus_4 (CSRStatus) [Gen]
+│         └── csrstatus_5 (CSRStatus) [Gen]
+└── csr_interconnect (InterconnectShared)
+Legend:
+  [Gen]: Auto-generated instance name.
+  [BB:NAME]: Blackbox instance (verilog Instance).
+
+INFO:SoC:--------------------------------------------------------------------------------
+make: Entering directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/libc'
+rm -f -r /home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/include/../picolibc_src
+cp -a /home/fpga/projects/pythondata-software-picolibc/pythondata_software_picolibc/data /home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/include/../picolibc_src
+if [ -d "/home/fpga/projects/litex/litex/soc/software/libc/riscv" ]; then \
+	cp /home/fpga/projects/litex/litex/soc/software/libc/riscv/* /home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/include/../picolibc_src/libc/machine/riscv/ ;\
+fi
+make: Leaving directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/libc'
+make: Entering directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/libcompiler_rt'
+make: Nothing to be done for 'all'.
+make: Leaving directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/libcompiler_rt'
+make: Entering directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/libbase'
+ CC       console.o
+ CC       timeout.o
+ CC       system.o
+ CC       memtest.o
+ CC       uart.o
+ CC       startup.o
+ CC       spiflash.o
+ CC       i2c.o
+ CC       isr.o
+ CC       hyperram.o
+ AR       libbase.a
+make: Leaving directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/libbase'
+make: Entering directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/libfatfs'
+make: Nothing to be done for 'all'.
+make: Leaving directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/libfatfs'
+make: Entering directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/liblitespi'
+ CC       spiflash.o
+ CC       spiram.o
+ AR       liblitespi.a
+make: Leaving directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/liblitespi'
+make: Entering directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/liblitedram'
+ CC       sdram.o
+ CC       bist.o
+ CC       sdram_dbg.o
+ CC       sdram_spd.o
+ CC       utils.o
+ CC       accessors.o
+/home/fpga/projects/litex/litex/soc/software/liblitedram/sdram.c:1238:12: warning: 'sdram_read_leveling_scan_has_window' defined but not used [-Wunused-function]
+ 1238 | static int sdram_read_leveling_scan_has_window(
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ AR       liblitedram.a
+make: Leaving directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/liblitedram'
+make: Entering directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/libliteeth'
+ CC       udp.o
+ CC       tftp.o
+ CC       dhcp.o
+ CC       mdio.o
+ CC       sfp.o
+/home/fpga/projects/litex/litex/soc/software/libliteeth/sfp.c:816:6: warning: no previous prototype for 'sfp_init' [-Wmissing-prototypes]
+  816 | void sfp_init(void) {}
+      |      ^~~~~~~~
+ AR       libliteeth.a
+make: Leaving directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/libliteeth'
+make: Entering directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/liblitesdcard'
+ CC       sdcard.o
+ CC       spisdcard.o
+ AR       liblitesdcard.a
+make: Leaving directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/liblitesdcard'
+make: Entering directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/liblitesata'
+ CC       sata.o
+ AR       liblitesata.a
+make: Leaving directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/liblitesata'
+make: Entering directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/bios'
+ CC       boot.o
+ CC       cmd_bios.o
+ CC       cmd_mem.o
+ CC       cmd_boot.o
+ CC       cmd_i2c.o
+ CC       cmd_spiflash.o
+ CC       cmd_litedram.o
+ CC       cmd_liteeth.o
+ CC       cmd_litesdcard.o
+ CC       cmd_litesata.o
+ CC       sim_debug.o
+ CC       main.o
+ CC       bios.elf
+chmod -x bios.elf
+ OBJCOPY  bios.bin
+chmod -x bios.bin
+python3 -m litex.soc.software.crcfbigen bios.bin --little
+python3 -m litex.soc.software.memusage  bios.elf /home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/bios/../include/generated/regions.ld riscv64-unknown-elf
+
+ROM usage: 50.35KiB 	(78.67%)
+SRAM usage: 3.09KiB 	(51.43%)
+  .data: 0.05KiB
+  .bss: 3.03KiB
+  stack margin: 2.91KiB
+
+make: Leaving directory '/home/fpga/projects/linux-on-litex-vexriscv/build/nexys4ddr/software/bios'
+INFO:SoC:Initializing ROM rom with contents (Size: 0xc96c).
+INFO:SoC:Auto-Resizing ROM rom from 0x10000 to 0xc96c.
+Buildroot defconfig: build/nexys4ddr/buildroot_defconfig
+Buildroot base defconfig: litex_vexriscv_defconfig

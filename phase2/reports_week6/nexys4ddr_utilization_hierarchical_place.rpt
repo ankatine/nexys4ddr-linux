@@ -1,0 +1,50 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Thu Nov  5 03:19:42 2026
+| Host         : kaan running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file nexys4ddr_utilization_hierarchical_place.rpt
+| Design       : nexys4ddr
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Fully Placed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                                       Instance                                       |                                     Module                                     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| nexys4ddr                                                                            |                                                                          (top) |       8375 |       7957 |     396 |   22 | 7470 |     24 |      6 |          4 |
+|   (nexys4ddr)                                                                        |                                                                          (top) |       3321 |       3109 |     208 |    4 | 3739 |     22 |      4 |          0 |
+|   VexRiscvLitexSmpCluster_Cc1_Iw32Is4096Iy1_Dw32Ds4096Dy1_ITs4DTs4_Ldw64_Ood_Hb1     | VexRiscvLitexSmpCluster_Cc1_Iw32Is4096Iy1_Dw32Ds4096Dy1_ITs4DTs4_Ldw64_Ood_Hb1 |       5071 |       4865 |     188 |   18 | 3731 |      2 |      2 |          4 |
+|     (VexRiscvLitexSmpCluster_Cc1_Iw32Is4096Iy1_Dw32Ds4096Dy1_ITs4DTs4_Ldw64_Ood_Hb1) | VexRiscvLitexSmpCluster_Cc1_Iw32Is4096Iy1_Dw32Ds4096Dy1_ITs4DTs4_Ldw64_Ood_Hb1 |        129 |        113 |       0 |   16 |  965 |      0 |      0 |          0 |
+|     clint_logic                                                                      |                                                                       BmbClint |        198 |        198 |       0 |    0 |  163 |      0 |      0 |          0 |
+|     cores_0_cpu_logic_cpu                                                            |                                                                       VexRiscv |       2746 |       2702 |      44 |    0 | 2116 |      2 |      2 |          4 |
+|       (cores_0_cpu_logic_cpu)                                                        |                                                                       VexRiscv |       1267 |       1223 |      44 |    0 | 1901 |      0 |      0 |          4 |
+|       IBusCachedPlugin_cache                                                         |                                                               InstructionCache |        696 |        696 |       0 |    0 |   99 |      1 |      1 |          0 |
+|       dataCache_1                                                                    |                                                                      DataCache |        799 |        799 |       0 |    0 |  116 |      1 |      1 |          0 |
+|         (dataCache_1)                                                                |                                                                      DataCache |        482 |        482 |       0 |    0 |  116 |      0 |      1 |          0 |
+|         ways_0_data                                                                  |                                                                     Ram_1w_1rs |        320 |        320 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     customDebug_debugBridge_logic_debugger                                           |                                                                 SystemDebugger |         29 |         27 |       0 |    2 |   72 |      0 |      0 |          0 |
+|     dBridge_logic                                                                    |                                                                BmbToLiteDram_1 |        470 |        374 |      96 |    0 |  161 |      0 |      0 |          0 |
+|       streamFifoLowLatency_3                                                         |                                                           StreamFifoLowLatency |         80 |         32 |      48 |    0 |   12 |      0 |      0 |          0 |
+|         fifo                                                                         |                                                                   StreamFifo_3 |         80 |         32 |      48 |    0 |   12 |      0 |      0 |          0 |
+|       dBridge_logic_io_input_upSizer_io_output_unburstify                            |                                                                  BmbUnburstify |         74 |         74 |       0 |    0 |   32 |      0 |      0 |          0 |
+|       io_output_rdata_fifo                                                           |                                                       StreamFifoLowLatency_2_0 |        213 |        169 |      44 |    0 |   12 |      0 |      0 |          0 |
+|         fifo                                                                         |                                                                 StreamFifo_4_1 |        213 |        169 |      44 |    0 |   12 |      0 |      0 |          0 |
+|     iBridge_logic                                                                    |                                                                  BmbToLiteDram |        181 |        133 |      48 |    0 |   96 |      0 |      0 |          0 |
+|       io_output_rdata_fifo                                                           |                                                         StreamFifoLowLatency_2 |         87 |         43 |      44 |    0 |   12 |      0 |      0 |          0 |
+|         fifo                                                                         |                                                                   StreamFifo_4 |         87 |         43 |      44 |    0 |   12 |      0 |      0 |          0 |
+|     peripheralBridge_logic                                                           |                                                                  BmbToWishbone |       1235 |       1235 |       0 |    0 |  114 |      0 |      0 |          0 |
++--------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
