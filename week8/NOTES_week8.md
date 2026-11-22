@@ -111,7 +111,76 @@ Running Buildroot `make` on its own keeps the node.
 - `week8/buildroot_defconfig`: saved Buildroot config
 - `week8/linux_boot_week8.log`
 
+## Part E: Ethernet / TFTP boot
+
+The LiteX BIOS can now load Linux over Ethernet. This replaces the 20-min serial upload.
+
+### Network
+
+| Item | Value |
+|------|-------|
+| Home LAN | 192.168.1.0/24 (Türk Telekom modem at 192.168.1.1) |
+| Board, built into the bitstream | 192.168.1.50 |
+| TFTP server expected by the BIOS | 192.168.1.100 (make.py defaults `--local-ip` / `--remote-ip`) |
+| Cabling | Board RJ45 to a modem LAN port; PC on Ethernet to the same modem |
+
+### PC setup (Windows)
+
+1. Give the Ethernet adapter the **only** IPv4 address 192.168.1.100:
+   ```
+   netsh interface ipv4 set address "Ethernet" static 192.168.1.100 255.255.255.0 192.168.1.1
+   netsh interface ipv4 set dnsservers "Ethernet" static 192.168.1.1 primary
+   ```
+   To undo: `netsh interface ipv4 set address "Ethernet" dhcp` and `... set dnsservers "Ethernet" dhcp`.
+2. Firewall rules, because the connection is marked Public:
+   ```
+   New-NetFirewallRule -DisplayName "TFTP for FPGA" -Direction Inbound -Protocol UDP -LocalPort 69 -Action Allow
+   New-NetFirewallRule -DisplayName "TFTP for FPGA data" -Direction Inbound -Protocol UDP -RemoteAddress 192.168.1.50 -Action Allow
+   ```
+3. Tftpd64 (Service Edition) settings:
+   - TFTP server only; the DHCP server is off.
+   - Base directory `C:\fpga\tftp`.
+   - Security: None.
+   - Not bound to one address.
+   - After changing settings, run `Get-Service *tftp* | Restart-Service`.
+4. Copy the boot files (from WSL, after every rebuild):
+   ```
+   cp -L images/boot.json images/Image images/rv32.dtb images/rootfs.cpio.gz images/opensbi.bin /mnt/c/fpga/tftp/
+   ```
+   Copy `rv32.dtb` together with `rootfs.cpio.gz`, because Buildroot writes the rootfs size into the dtb.
+
+### Boot routine
+
+1. Press CPU RESET.
+2. Press **Esc** at "Press Q or ESC". The automatic SD-card step hangs when no card is inserted.
+3. Type `netboot`.
+
+Linux 6.12 is up in under a minute.
+
+### Problems found on the way
+
+| Symptom | Cause / fix |
+|---------|-------------|
+| BIOS stops at "Booting from SDCard ... boot.json" | No SD card, and the BIOS hangs. Press Esc and run `netboot` manually. |
+| Tftpd64 log empty, netboot fails | Windows Firewall dropped the requests. Fix: the two inbound rules above. |
+| Tftpd64 shows the request but "0 Bytes sent", board retries | The PC had two addresses (.182 DHCP and .100 manual) and replied from .182. The LiteX BIOS TFTP client (`libliteeth/tftp.c`, `check_server()`) accepts replies only from the configured server IP. Fix: make .100 the PC's only address. |
+| "Bind TFTP to this address" lists only 169.254.x.x | Those belong to disconnected adapters. Leave binding unticked so Tftpd64 listens on all addresses. |
+| `Set-NetIPInterface -DhcpStaticIPCoexistence` not found | Use netsh instead (the command must be on one line). In the end this was not needed. |
+| Console froze after the network change; `ttyUSB0..3` appeared | The network change dropped the usbipd link, and WSL kept the old pair. Attach again and use the highest new port (`ttyUSB3`), or run `wsl --shutdown` to reset the numbering. |
+
+### Linux networking
+
+- The kernel ignores `ip=192.168.1.50:...` on the command line: "Unknown kernel command line parameters". The project kernel config has no IP autoconfiguration (`CONFIG_IP_PNP`).
+- The LiteEth driver itself works (`liteeth f0002800.mac eth0`), but `eth0` stays down.
+- Manual bring-up on the board:
+  ```
+  ip link set eth0 up
+  ip addr add 192.168.1.50/24 dev eth0
+  ```
+- After that, `tftp -g -r boot.json 192.168.1.100` fetches files from `C:\fpga\tftp` while Linux runs. Week 9 can therefore load new driver builds without a rebuild or reboot.
+- `ping` from the board to the PC gets no reply. Windows Firewall blocks ICMP echo by default. This is harmless, because TFTP works.
+- To do: bring up `eth0` automatically with an `/etc/network/interfaces` file in our rootfs overlay (next rebuild).
+
 ## Next
 
-- Optional Part E: Ethernet/TFTP boot to replace the 20-min serial upload. The board is cabled to the router; the PC must be at 192.168.1.100.
-- Week 9: the platform driver (`probe`, `devm_ioremap`, `/dev/custom_periph`).
+- Week 9: the platform driver (`probe`, `devm_ioremap`, `/dev/custom_periph`). Test builds go to the board over TFTP.

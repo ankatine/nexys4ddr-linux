@@ -1,0 +1,622 @@
+Script started on 2026-11-23 01:42:05+03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="120" LINES="40"]
+
+[1m        __   _ __      _  __[0m
+[1m       / /  (_) /____ | |/_/[0m
+[1m      / /__/ / __/ -_)>  <[0m
+[1m     /____/_/\__/\__/_/|_|[0m
+[1m   Build your hardware, easily![0m
+
+ (c) Copyright 2012-2026 Enjoy-Digital
+ (c) Copyright 2007-2015 M-Labs
+
+ BIOS CRC passed (9fe9bed9)
+
+ LiteX git sha1: 58322a1d2
+
+--================ [1mSoC[0m =================--
+[1mCPU[0m:		VexRiscv SMP-LINUX @ 75MHz
+[1mBUS[0m:		wishbone 32-bit data/32-bit addr
+[1mCSR[0m:		32-bit data big ordering
+[1mROM[0m:		64.0KiB
+[1mSRAM[0m:		6.0KiB
+[1mSDRAM[0m:		128.0MiB 16-bit @ 300MT/s (CL-3 CWL-2)
+[1mMAIN RAM[0m:	128.0MiB
+
+--=========== [1mInitialization[0m ===========--
+Ethernet init...
+Local IP: 192.168.1.50
+Initializing SDRAM @0x40000000...
+Switching SDRAM to software control.
+Read leveling:
+  m0, b00: |00000000000000000000000000000000| delays: -
+  m0, b01: |00000000000000000000000000000000| delays: -
+  m0, b02: |11111111111110000000000000000000| delays: 06+-06
+  m0, b03: |00000000000000011111111111111111| delays: 23+-08
+  m0, b04: |00000000000000000000000000000000| delays: -
+  m0, b05: |00000000000000000000000000000000| delays: -
+  m0, b06: |00000000000000000000000000000000| delays: -
+  m0, b07: |00000000000000000000000000000000| delays: -
+  best: m0, b03 delays: 23+-08
+  m1, b00: |00000000000000000000000000000000| delays: -
+  m1, b01: |00000000000000000000000000000000| delays: -
+  m1, b02: |11111111111110000000000000000000| delays: 06+-06
+  m1, b03: |00000000000000011111111111111111| delays: 23+-08
+  m1, b04: |00000000000000000000000000000000| delays: -
+  m1, b05: |00000000000000000000000000000000| delays: -
+  m1, b06: |00000000000000000000000000000000| delays: -
+  m1, b07: |00000000000000011111111000000000| delays: 19+-04
+  best: m1, b03 delays: 23+-08
+Switching SDRAM to hardware control.
+Memtest at 0x40000000 (2.0MiB)...
+  Write: 0x40000000-0x40000000 0B     Write: 0x40000000-0x40020000 128.0KiB     Write: 0x40000000-0x40040000 256.0KiB     Write: 0x40000000-0x40060000 384.0KiB     Write: 0x40000000-0x40080000 512.0KiB     Write: 0x40000000-0x400a0000 640.0KiB     Write: 0x40000000-0x400c0000 768.0KiB     Write: 0x40000000-0x400e0000 896.0KiB     Write: 0x40000000-0x40100000 1.0MiB     Write: 0x40000000-0x40120000 1.1MiB     Write: 0x40000000-0x40140000 1.2MiB     Write: 0x40000000-0x40160000 1.3MiB     Write: 0x40000000-0x40180000 1.5MiB     Write: 0x40000000-0x401a0000 1.6MiB     Write: 0x40000000-0x401c0000 1.7MiB     Write: 0x40000000-0x401e0000 1.8MiB     Write: 0x40000000-0x40200000 2.0MiB   
+   Read: 0x40000000-0x40000000 0B      Read: 0x40000000-0x40020000 128.0KiB      Read: 0x40000000-0x40040000 256.0KiB      Read: 0x40000000-0x40060000 384.0KiB      Read: 0x40000000-0x40080000 512.0KiB      Read: 0x40000000-0x400a0000 640.0KiB      Read: 0x40000000-0x400c0000 768.0KiB      Read: 0x40000000-0x400e0000 896.0KiB      Read: 0x40000000-0x40100000 1.0MiB      Read: 0x40000000-0x40120000 1.1MiB      Read: 0x40000000-0x40140000 1.2MiB      Read: 0x40000000-0x40160000 1.3MiB      Read: 0x40000000-0x40180000 1.5MiB      Read: 0x40000000-0x401a0000 1.6MiB      Read: 0x40000000-0x401c0000 1.7MiB      Read: 0x40000000-0x401e0000 1.8MiB      Read: 0x40000000-0x40200000 2.0MiB   
+Memtest OK
+Memspeed at 0x40000000 (Sequential, 2.0MiB)...
+  Write speed: 124.3MiB/s
+   Read speed: 61.0MiB/s
+--================ [1mBoot[0m ================--
+Booting from serial...
+Press Q or ESC to abort boot completely.
+sL5DdSMmkekro
+Timeout
+Booting from SDCard in SD-Mode...
+Booting from boot.json...
+
+[1m        __   _ __      _  __[0m
+[1m       / /  (_) /____ | |/_/[0m
+[1m      / /__/ / __/ -_)>  <[0m
+[1m     /____/_/\__/\__/_/|_|[0m
+[1m   Build your hardware, easily![0m
+
+ (c) Copyright 2012-2026 Enjoy-Digital
+ (c) Copyright 2007-2015 M-Labs
+
+ BIOS CRC passed (9fe9bed9)
+
+ LiteX git sha1: 58322a1d2
+
+--================ [1mSoC[0m =================--
+[1mCPU[0m:		VexRiscv SMP-LINUX @ 75MHz
+[1mBUS[0m:		wishbone 32-bit data/32-bit addr
+[1mCSR[0m:		32-bit data big ordering
+[1mROM[0m:		64.0KiB
+[1mSRAM[0m:		6.0KiB
+[1mSDRAM[0m:		128.0MiB 16-bit @ 300MT/s (CL-3 CWL-2)
+[1mMAIN RAM[0m:	128.0MiB
+
+--=========== [1mInitialization[0m ===========--
+Ethernet init...
+Local IP: 192.168.1.50
+Initializing SDRAM @0x40000000...
+Switching SDRAM to software control.
+Read leveling:
+  m0, b00: |00000000000000000000000000000000| delays: -
+  m0, b01: |00000000000000000000000000000000| delays: -
+  m0, b02: |11111111111100000000000000000000| delays: 06+-06
+  m0, b03: |00000000000000011111111111111111| delays: 23+-08
+  m0, b04: |00000000000000000000000000000000| delays: -
+  m0, b05: |00000000000000000000000000000000| delays: -
+  m0, b06: |00000000000000000000000000000000| delays: -
+  m0, b07: |00000000000000000000000000000000| delays: -
+  best: m0, b03 delays: 23+-08
+  m1, b00: |00000000000000000000000000000000| delays: -
+  m1, b01: |00000000000000000000000000000000| delays: -
+  m1, b02: |11111111111110000000000000000000| delays: 06+-06
+  m1, b03: |00000000000000011111111111111111| delays: 23+-08
+  m1, b04: |00000000000000000000000000000000| delays: -
+  m1, b05: |00000000000000000000000000000000| delays: -
+  m1, b06: |00000000000000000000000000000000| delays: -
+  m1, b07: |00000000000000011111110000000000| delays: 18+-03
+  best: m1, b03 delays: 23+-08
+Switching SDRAM to hardware control.
+Memtest at 0x40000000 (2.0MiB)...
+  Write: 0x40000000-0x40000000 0B     Write: 0x40000000-0x40020000 128.0KiB     Write: 0x40000000-0x40040000 256.0KiB     Write: 0x40000000-0x40060000 384.0KiB     Write: 0x40000000-0x40080000 512.0KiB     Write: 0x40000000-0x400a0000 640.0KiB     Write: 0x40000000-0x400c0000 768.0KiB     Write: 0x40000000-0x400e0000 896.0KiB     Write: 0x40000000-0x40100000 1.0MiB     Write: 0x40000000-0x40120000 1.1MiB     Write: 0x40000000-0x40140000 1.2MiB     Write: 0x40000000-0x40160000 1.3MiB     Write: 0x40000000-0x40180000 1.5MiB     Write: 0x40000000-0x401a0000 1.6MiB     Write: 0x40000000-0x401c0000 1.7MiB     Write: 0x40000000-0x401e0000 1.8MiB     Write: 0x40000000-0x40200000 2.0MiB   
+   Read: 0x40000000-0x40000000 0B      Read: 0x40000000-0x40020000 128.0KiB      Read: 0x40000000-0x40040000 256.0KiB      Read: 0x40000000-0x40060000 384.0KiB      Read: 0x40000000-0x40080000 512.0KiB      Read: 0x40000000-0x400a0000 640.0KiB      Read: 0x40000000-0x400c0000 768.0KiB      Read: 0x40000000-0x400e0000 896.0KiB      Read: 0x40000000-0x40100000 1.0MiB      Read: 0x40000000-0x40120000 1.1MiB      Read: 0x40000000-0x40140000 1.2MiB      Read: 0x40000000-0x40160000 1.3MiB      Read: 0x40000000-0x40180000 1.5MiB      Read: 0x40000000-0x401a0000 1.6MiB      Read: 0x40000000-0x401c0000 1.7MiB      Read: 0x40000000-0x401e0000 1.8MiB      Read: 0x40000000-0x40200000 2.0MiB   
+Memtest OK
+Memspeed at 0x40000000 (Sequential, 2.0MiB)...
+  Write speed: 124.3MiB/s
+   Read speed: 61.0MiB/s
+--================ [1mBoot[0m ================--
+Booting from serial...
+Press Q or ESC to abort boot completely.
+sL5DdSMmkekro
+Timeout
+Booting from SDCard in SD-Mode...
+Booting from boot.json...
+
+[1m        __   _ __      _  __[0m
+[1m       / /  (_) /____ | |/_/[0m
+[1m      / /__/ / __/ -_)>  <[0m
+[1m     /____/_/\__/\__/_/|_|[0m
+[1m   Build your hardware, easily![0m
+
+ (c) Copyright 2012-2026 Enjoy-Digital
+ (c) Copyright 2007-2015 M-Labs
+
+ BIOS CRC passed (9fe9bed9)
+
+ LiteX git sha1: 58322a1d2
+
+--================ [1mSoC[0m =================--
+[1mCPU[0m:		VexRiscv SMP-LINUX @ 75MHz
+[1mBUS[0m:		wishbone 32-bit data/32-bit addr
+[1mCSR[0m:		32-bit data big ordering
+[1mROM[0m:		64.0KiB
+[1mSRAM[0m:		6.0KiB
+[1mSDRAM[0m:		128.0MiB 16-bit @ 300MT/s (CL-3 CWL-2)
+[1mMAIN RAM[0m:	128.0MiB
+
+--=========== [1mInitialization[0m ===========--
+Ethernet init...
+Local IP: 192.168.1.50
+Initializing SDRAM @0x40000000...
+Switching SDRAM to software control.
+Read leveling:
+  m0, b00: |00000000000000000000000000000000| delays: -
+  m0, b01: |00000000000000000000000000000000| delays: -
+  m0, b02: |11111111111110000000000000000000| delays: 06+-06
+  m0, b03: |00000000000000011111111111111111| delays: 23+-08
+  m0, b04: |00000000000000000000000000000000| delays: -
+  m0, b05: |00000000000000000000000000000000| delays: -
+  m0, b06: |00000000000000000000000000000000| delays: -
+  m0, b07: |00000000000000000000000000000000| delays: -
+  best: m0, b03 delays: 23+-08
+  m1, b00: |00000000000000000000000000000000| delays: -
+  m1, b01: |00000000000000000000000000000000| delays: -
+  m1, b02: |11111111111110000000000000000000| delays: 06+-06
+  m1, b03: |00000000000000011111111111111111| delays: 23+-08
+  m1, b04: |00000000000000000000000000000000| delays: -
+  m1, b05: |00000000000000000000000000000000| delays: -
+  m1, b06: |00000000000000000000000000000000| delays: -
+  m1, b07: |00000000000000011111111000000000| delays: 18+-03
+  best: m1, b03 delays: 23+-08
+Switching SDRAM to hardware control.
+Memtest at 0x40000000 (2.0MiB)...
+  Write: 0x40000000-0x40000000 0B     Write: 0x40000000-0x40020000 128.0KiB     Write: 0x40000000-0x40040000 256.0KiB     Write: 0x40000000-0x40060000 384.0KiB     Write: 0x40000000-0x40080000 512.0KiB     Write: 0x40000000-0x400a0000 640.0KiB     Write: 0x40000000-0x400c0000 768.0KiB     Write: 0x40000000-0x400e0000 896.0KiB     Write: 0x40000000-0x40100000 1.0MiB     Write: 0x40000000-0x40120000 1.1MiB     Write: 0x40000000-0x40140000 1.2MiB     Write: 0x40000000-0x40160000 1.3MiB     Write: 0x40000000-0x40180000 1.5MiB     Write: 0x40000000-0x401a0000 1.6MiB     Write: 0x40000000-0x401c0000 1.7MiB     Write: 0x40000000-0x401e0000 1.8MiB     Write: 0x40000000-0x40200000 2.0MiB   
+   Read: 0x40000000-0x40000000 0B      Read: 0x40000000-0x40020000 128.0KiB      Read: 0x40000000-0x40040000 256.0KiB      Read: 0x40000000-0x40060000 384.0KiB      Read: 0x40000000-0x40080000 512.0KiB      Read: 0x40000000-0x400a0000 640.0KiB      Read: 0x40000000-0x400c0000 768.0KiB      Read: 0x40000000-0x400e0000 896.0KiB      Read: 0x40000000-0x40100000 1.0MiB      Read: 0x40000000-0x40120000 1.1MiB      Read: 0x40000000-0x40140000 1.2MiB      Read: 0x40000000-0x40160000 1.3MiB      Read: 0x40000000-0x40180000 1.5MiB      Read: 0x40000000-0x401a0000 1.6MiB      Read: 0x40000000-0x401c0000 1.7MiB      Read: 0x40000000-0x401e0000 1.8MiB      Read: 0x40000000-0x40200000 2.0MiB   
+Memtest OK
+Memspeed at 0x40000000 (Sequential, 2.0MiB)...
+  Write speed: 124.3MiB/s
+   Read speed: 61.0MiB/s
+--================ [1mBoot[0m ================--
+Booting from serial...
+Press Q or ESC to abort boot completely.
+sL5DdSMmkekro
+Timeout
+Booting from SDCard in SD-Mode...
+Booting from boot.json...
+
+[1m        __   _ __      _  __[0m
+[1m       / /  (_) /____ | |/_/[0m
+[1m      / /__/ / __/ -_)>  <[0m
+[1m     /____/_/\__/\__/_/|_|[0m
+[1m   Build your hardware, easily![0m
+
+ (c) Copyright 2012-2026 Enjoy-Digital
+ (c) Copyright 2007-2015 M-Labs
+
+ BIOS CRC passed (9fe9bed9)
+
+ LiteX git sha1: 58322a1d2
+
+--================ [1mSoC[0m =================--
+[1mCPU[0m:		VexRiscv SMP-LINUX @ 75MHz
+[1mBUS[0m:		wishbone 32-bit data/32-bit addr
+[1mCSR[0m:		32-bit data big ordering
+[1mROM[0m:		64.0KiB
+[1mSRAM[0m:		6.0KiB
+[1mSDRAM[0m:		128.0MiB 16-bit @ 300MT/s (CL-3 CWL-2)
+[1mMAIN RAM[0m:	128.0MiB
+
+--=========== [1mInitialization[0m ===========--
+Ethernet init...
+Local IP: 192.168.1.50
+Initializing SDRAM @0x40000000...
+Switching SDRAM to software control.
+Read leveling:
+  m0, b00: |00000000000000000000000000000000| delays: -
+  m0, b01: |00000000000000000000000000000000| delays: -
+  m0, b02: |11111111111110000000000000000000| delays: 06+-06
+  m0, b03: |00000000000000011111111111111111| delays: 23+-08
+  m0, b04: |00000000000000000000000000000000| delays: -
+  m0, b05: |00000000000000000000000000000000| delays: -
+  m0, b06: |00000000000000000000000000000000| delays: -
+  m0, b07: |00000000000000000000000000000000| delays: -
+  best: m0, b03 delays: 23+-08
+  m1, b00: |00000000000000000000000000000000| delays: -
+  m1, b01: |00000000000000000000000000000000| delays: -
+  m1, b02: |11111111111110000000000000000000| delays: 06+-06
+  m1, b03: |00000000000000011111111111111111| delays: 23+-08
+  m1, b04: |00000000000000000000000000000000| delays: -
+  m1, b05: |00000000000000000000000000000000| delays: -
+  m1, b06: |00000000000000000000000000000000| delays: -
+  m1, b07: |00000000000000011111111000000000| delays: 18+-03
+  best: m1, b03 delays: 23+-08
+Switching SDRAM to hardware control.
+Memtest at 0x40000000 (2.0MiB)...
+  Write: 0x40000000-0x40000000 0B     Write: 0x40000000-0x40020000 128.0KiB     Write: 0x40000000-0x40040000 256.0KiB     Write: 0x40000000-0x40060000 384.0KiB     Write: 0x40000000-0x40080000 512.0KiB     Write: 0x40000000-0x400a0000 640.0KiB     Write: 0x40000000-0x400c0000 768.0KiB     Write: 0x40000000-0x400e0000 896.0KiB     Write: 0x40000000-0x40100000 1.0MiB     Write: 0x40000000-0x40120000 1.1MiB     Write: 0x40000000-0x40140000 1.2MiB     Write: 0x40000000-0x40160000 1.3MiB     Write: 0x40000000-0x40180000 1.5MiB     Write: 0x40000000-0x401a0000 1.6MiB     Write: 0x40000000-0x401c0000 1.7MiB     Write: 0x40000000-0x401e0000 1.8MiB     Write: 0x40000000-0x40200000 2.0MiB   
+   Read: 0x40000000-0x40000000 0B      Read: 0x40000000-0x40020000 128.0KiB      Read: 0x40000000-0x40040000 256.0KiB      Read: 0x40000000-0x40060000 384.0KiB      Read: 0x40000000-0x40080000 512.0KiB      Read: 0x40000000-0x400a0000 640.0KiB      Read: 0x40000000-0x400c0000 768.0KiB      Read: 0x40000000-0x400e0000 896.0KiB      Read: 0x40000000-0x40100000 1.0MiB      Read: 0x40000000-0x40120000 1.1MiB      Read: 0x40000000-0x40140000 1.2MiB      Read: 0x40000000-0x40160000 1.3MiB      Read: 0x40000000-0x40180000 1.5MiB      Read: 0x40000000-0x401a0000 1.6MiB      Read: 0x40000000-0x401c0000 1.7MiB      Read: 0x40000000-0x401e0000 1.8MiB      Read: 0x40000000-0x40200000 2.0MiB   
+Memtest OK
+Memspeed at 0x40000000 (Sequential, 2.0MiB)...
+  Write speed: 124.3MiB/s
+   Read speed: 61.0MiB/s
+--================ [1mBoot[0m ================--
+Booting from serial...
+Press Q or ESC to abort boot completely.
+sL5DdSMmkekro
+Timeout
+Booting from SDCard in SD-Mode...
+Booting from boot.json...
+
+[1m        __   _ __      _  __[0m
+[1m       / /  (_) /____ | |/_/[0m
+[1m      / /__/ / __/ -_)>  <[0m
+[1m     /____/_/\__/\__/_/|_|[0m
+[1m   Build your hardware, easily![0m
+
+ (c) Copyright 2012-2026 Enjoy-Digital
+ (c) Copyright 2007-2015 M-Labs
+
+ BIOS CRC passed (9fe9bed9)
+
+ LiteX git sha1: 58322a1d2
+
+--================ [1mSoC[0m =================--
+[1mCPU[0m:		VexRiscv SMP-LINUX @ 75MHz
+[1mBUS[0m:		wishbone 32-bit data/32-bit addr
+[1mCSR[0m:		32-bit data big ordering
+[1mROM[0m:		64.0KiB
+[1mSRAM[0m:		6.0KiB
+[1mSDRAM[0m:		128.0MiB 16-bit @ 300MT/s (CL-3 CWL-2)
+[1mMAIN RAM[0m:	128.0MiB
+
+--=========== [1mInitialization[0m ===========--
+Ethernet init...
+Local IP: 192.168.1.50
+Initializing SDRAM @0x40000000...
+Switching SDRAM to software control.
+Read leveling:
+  m0, b00: |00000000000000000000000000000000| delays: -
+  m0, b01: |00000000000000000000000000000000| delays: -
+  m0, b02: |11111111111110000000000000000000| delays: 06+-06
+  m0, b03: |00000000000000011111111111111111| delays: 23+-08
+  m0, b04: |00000000000000000000000000000000| delays: -
+  m0, b05: |00000000000000000000000000000000| delays: -
+  m0, b06: |00000000000000000000000000000000| delays: -
+  m0, b07: |00000000000000000000000000000000| delays: -
+  best: m0, b03 delays: 23+-08
+  m1, b00: |00000000000000000000000000000000| delays: -
+  m1, b01: |00000000000000000000000000000000| delays: -
+  m1, b02: |11111111111110000000000000000000| delays: 06+-06
+  m1, b03: |00000000000000011111111111111111| delays: 23+-08
+  m1, b04: |00000000000000000000000000000000| delays: -
+  m1, b05: |00000000000000000000000000000000| delays: -
+  m1, b06: |00000000000000000000000000000000| delays: -
+  m1, b07: |00000000000000011111111000000000| delays: 18+-03
+  best: m1, b03 delays: 23+-08
+Switching SDRAM to hardware control.
+Memtest at 0x40000000 (2.0MiB)...
+  Write: 0x40000000-0x40000000 0B     Write: 0x40000000-0x40020000 128.0KiB     Write: 0x40000000-0x40040000 256.0KiB     Write: 0x40000000-0x40060000 384.0KiB     Write: 0x40000000-0x40080000 512.0KiB     Write: 0x40000000-0x400a0000 640.0KiB     Write: 0x40000000-0x400c0000 768.0KiB     Write: 0x40000000-0x400e0000 896.0KiB     Write: 0x40000000-0x40100000 1.0MiB     Write: 0x40000000-0x40120000 1.1MiB     Write: 0x40000000-0x40140000 1.2MiB     Write: 0x40000000-0x40160000 1.3MiB     Write: 0x40000000-0x40180000 1.5MiB     Write: 0x40000000-0x401a0000 1.6MiB     Write: 0x40000000-0x401c0000 1.7MiB     Write: 0x40000000-0x401e0000 1.8MiB     Write: 0x40000000-0x40200000 2.0MiB   
+   Read: 0x40000000-0x40000000 0B      Read: 0x40000000-0x40020000 128.0KiB      Read: 0x40000000-0x40040000 256.0KiB      Read: 0x40000000-0x40060000 384.0KiB      Read: 0x40000000-0x40080000 512.0KiB      Read: 0x40000000-0x400a0000 640.0KiB      Read: 0x40000000-0x400c0000 768.0KiB      Read: 0x40000000-0x400e0000 896.0KiB      Read: 0x40000000-0x40100000 1.0MiB      Read: 0x40000000-0x40120000 1.1MiB      Read: 0x40000000-0x40140000 1.2MiB      Read: 0x40000000-0x40160000 1.3MiB      Read: 0x40000000-0x40180000 1.5MiB      Read: 0x40000000-0x401a0000 1.6MiB      Read: 0x40000000-0x401c0000 1.7MiB      Read: 0x40000000-0x401e0000 1.8MiB      Read: 0x40000000-0x40200000 2.0MiB   
+Memtest OK
+Memspeed at 0x40000000 (Sequential, 2.0MiB)...
+  Write speed: 124.3MiB/s
+   Read speed: 60.9MiB/s
+--================ [1mBoot[0m ================--
+Booting from serial...
+Press Q or ESC to abort boot completely.
+sL5DdSMmkekro
+Cancelled
+
+--============== [1mConsole[0m ===============--
+
+[92;1mlitex[0m> etbo    asd   netboot
+
+Booting from network...
+Local IP: 192.168.1.50
+Remote IP: 192.168.1.100
+Booting from boot.json...
+Booting from boot.bin...
+Copying boot.bin to 0x40000000... 
+Network boot failed.
+[92;1mlitex[0m> netboot
+
+Booting from network...
+Local IP: 192.168.1.50
+Remote IP: 192.168.1.100
+Booting from boot.json...
+Booting from boot.bin...
+Copying boot.bin to 0x40000000... 
+Network boot failed.
+[92;1mlitex[0m> [LITEX-TERM] Lost connection to the device, exiting.
+
+Script done on 2026-11-23 02:07:41+03:00 [COMMAND_EXIT_CODE="143"]
+0000000-0x40020000 128.0KiB      Read: 0x40000000-0x40040000 256.0KiB      Read: 0x40000000-0x40060000 384.0KiB      Read: 0x40000000-0x40080000 512.0KiB      Read: 0x40000000-0x400a0000 640.0KiB      Read: 0x40000000-0x400c0000 768.0KiB      Read: 0x40000000-0x400e0000 896.0KiB      Read: 0x40000000-0x40100000 1.0MiB      Read: 0x40000000-0x40120000 1.1MiB      Read: 0x40000000-0x40140000 1.2MiB      Read: 0x40000000-0x40160000 1.3MiB      Read: 0x40000000-0x40180000 1.5MiB      Read: 0x40000000-0x401a0000 1.6MiB      Read: 0x40000000-0x401c0000 1.7MiB      Read: 0x40000000-0x401e0000 1.8MiB      Read: 0x40000000-0x40200000 2.0MiB   
+Memtest OK
+Memspeed at 0x40000000 (Sequential, 2.0MiB)...
+  Write speed: 124.3MiB/s
+   Read speed: 61.0MiB/s
+--================ [1mBoot[0m ================--
+Booting from serial...
+Press Q or ESC to abort boot completely.
+sL5DdSMmkekro
+Timeout
+Booting from SDCard in SD-Mode...
+Booting from boot.json...
+
+[1m        __   _ __      _  __[0m
+[1m       / /  (_) /____ | |/_/[0m
+[1m      / /__/ / __/ -_)>  <[0m
+[1m     /____/_/\__/\__/_/|_|[0m
+[1m   Build your hardware, easily![0m
+
+ (c) Copyright 2012-2026 Enjoy-Digital
+ (c) Copyright 2007-2015 M-Labs
+
+ BIOS CRC passed (9fe9bed9)
+
+ LiteX git sha1: 58322a1d2
+
+--================ [1mSoC[0m =================--
+[1mCPU[0m:		VexRiscv SMP-LINUX @ 75MHz
+[1mBUS[0m:		wishbone 32-bit data/32-bit addr
+[1mCSR[0m:		32-bit data big ordering
+[1mROM[0m:		64.0KiB
+[1mSRAM[0m:		6.0KiB
+[1mSDRAM[0m:		128.0MiB 16-bit @ 300MT/s (CL-3 CWL-2)
+[1mMAIN RAM[0m:	128.0MiB
+
+--=========== [1mInitialization[0m ===========--
+Ethernet init...
+Local IP: 192.168.1.50
+Initializing SDRAM @0x40000000...
+Switching SDRAM to software control.
+Read leveling:
+  m0, b00: |00000000000000000000000000000000| delays: -
+  m0, b01: |00000000000000000000000000000000| delays: -
+  m0, b02: |11111111111110000000000000000000| delays: 06+-06
+  m0, b03: |00000000000000011111111111111111| delays: 23+-08
+  m0, b04: |00000000000000000000000000000000| delays: -
+  m0, b05: |00000000000000000000000000000000| delays: -
+  m0, b06: |00000000000000000000000000000000| delays: -
+  m0, b07: |00000000000000000000000000000000| delays: -
+  best: m0, b03 delays: 23+-08
+  m1, b00: |00000000000000000000000000000000| delays: -
+  m1, b01: |00000000000000000000000000000000| delays: -
+  m1, b02: |11111111111110000000000000000000| delays: 06+-06
+  m1, b03: |00000000000000011111111111111111| delays: 23+-08
+  m1, b04: |00000000000000000000000000000000| delays: -
+  m1, b05: |00000000000000000000000000000000| delays: -
+  m1, b06: |00000000000000000000000000000000| delays: -
+  m1, b07: |00000000000000011111111000000000| delays: 18+-03
+  best: m1, b03 delays: 23+-08
+Switching SDRAM to hardware control.
+Memtest at 0x40000000 (2.0MiB)...
+  Write: 0x40000000-0x40000000 0B     Write: 0x40000000-0x40020000 128.0KiB     Write: 0x40000000-0x40040000 256.0KiB     Write: 0x40000000-0x40060000 384.0KiB     Write: 0x40000000-0x40080000 512.0KiB     Write: 0x40000000-0x400a0000 640.0KiB     Write: 0x40000000-0x400c0000 768.0KiB     Write: 0x40000000-0x400e0000 896.0KiB     Write: 0x40000000-0x40100000 1.0MiB     Write: 0x40000000-0x40120000 1.1MiB     Write: 0x40000000-0x40140000 1.2MiB     Write: 0x40000000-0x40160000 1.3MiB     Write: 0x40000000-0x40180000 1.5MiB     Write: 0x40000000-0x401a0000 1.6MiB     Write: 0x40000000-0x401c0000 1.7MiB     Write: 0x40000000-0x401e0000 1.8MiB     Write: 0x40000000-0x40200000 2.0MiB   
+   Read: 0x40000000-0x40000000 0B      Read: 0x40000000-0x40020000 128.0KiB      Read: 0x40000000-0x40040000 256.0KiB      Read: 0x40000000-0x40060000 384.0KiB      Read: 0x40000000-0x40080000 512.0KiB      Read: 0x40000000-0x400a0000 640.0KiB      Read: 0x40000000-0x400c0000 768.0KiB      Read: 0x40000000-0x400e0000 896.0KiB      Read: 0x40000000-0x40100000 1.0MiB      Read: 0x40000000-0x40120000 1.1MiB      Read: 0x40000000-0x40140000 1.2MiB      Read: 0x40000000-0x40160000 1.3MiB      Read: 0x40000000-0x40180000 1.5MiB      Read: 0x40000000-0x401a0000 1.6MiB      Read: 0x40000000-0x401c0000 1.7MiB      Read: 0x40000000-0x401e0000 1.8MiB      Read: 0x40000000-0x40200000 2.0MiB   
+Memtest OK
+Memspeed at 0x40000000 (Sequential, 2.0MiB)...
+  Write speed: 124.3MiB/s
+   Read speed: 61.0MiB/s
+--================ [1mBoot[0m ================--
+Booting from serial...
+Press Q or ESC to abort boot completely.
+sL5DdSMmkekro
+Cancelled
+
+--============== [1mConsole[0m ===============--
+
+[92;1mlitex[0m> netboot
+
+Booting from network...
+Local IP: 192.168.1.50
+Remote IP: 192.168.1.100
+Booting from boot.json...
+Copying Image to 0x40000000... \|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|(9113448 bytes)
+Copying rv32.dtb to 0x40ef0000... (3340 bytes)
+Copying rootfs.cpio.gz to 0x41000000... \|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/#-\|/-\|/-\|/-\|/-\|/-\|/-(4982765 bytes)
+Copying opensbi.bin to 0x40f00000... \|/-\|/-(263652 bytes)
+Executing booted program at 0x40f00000
+
+--============== [1mLiftoff![0m ==============--
+
+OpenSBI v1.3
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : LiteX / VexRiscv-SMP
+Platform Features         : medeleg
+Platform HART Count       : 8
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 100000000Hz
+Platform Console Device   : litex_uart
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : ---
+Platform Shutdown Device  : ---
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x40f00000
+Firmware Size             : 376 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 120 KB
+Firmware Heap Offset      : 0x52000
+Firmware Heap Size        : 48 KB (total), 3 KB (reserved), 8 KB (used), 36 KB (free)
+Firmware Scratch Size     : 4096 B (total), 452 B (used), 3644 B (free)
+Runtime SBI Version       : 1.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*,1*,2*,3*,4*,5*,6*,7*
+Domain0 Region00          : 0xf0018000-0xf001bfff M: (I,R,W) S/U: ()
+Domain0 Region01          : 0xf0010000-0xf0017fff M: (I,R,W) S/U: ()
+Domain0 Region02          : 0x40f40000-0x40f5ffff M: (R,W) S/U: ()
+Domain0 Region03          : 0x40f00000-0x40f3ffff M: (R,X) S/U: ()
+Domain0 Region04          : 0x00000000-0xffffffff M: (R,W,X) S/U: (R,W,X)
+Domain0 Next Address      : 0x40000000
+Domain0 Next Arg1         : 0x40ef0000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : unknown
+Boot HART Base ISA        : rv32ima
+Boot HART ISA Extensions  : zicntr
+Boot HART PMP Count       : 0
+Boot HART PMP Granularity : 0
+Boot HART PMP Address Bits: 0
+Boot HART MHPM Count      : 0
+Boot HART MIDELEG         : 0x00000222
+Boot HART MEDELEG         : 0x0000b109
+[    0.000000] Linux version 6.12.0 (fpga@kaan) (riscv32-buildroot-linux-gnu-gcc.br_real (Buildroot 2025.02.19) 13.4.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP Sun Nov 22 22:12:22 +03 2026
+[    0.000000] Machine model: digilent_nexys4ddr
+[    0.000000] SBI specification v1.0 detected
+[    0.000000] SBI implementation ID=0x1 Version=0x10003
+[    0.000000] SBI TIME extension detected
+[    0.000000] SBI IPI extension detected
+[    0.000000] SBI RFENCE extension detected
+[    0.000000] earlycon: liteuart0 at I/O port 0x0 (options '')
+[    0.000000] Malformed early option 'console'
+[    0.000000] earlycon: liteuart0 at MMIO 0xf0001000 (options '')
+[    0.000000] printk: legacy bootconsole [liteuart0] enabled
+[    0.000000] OF: reserved mem: OVERLAP DETECTED!
+[    0.000000] mmode_resv1@40f00000 (0x40f00000--0x40f40000) overlaps with opensbi@40f00000 (0x40f00000--0x40f80000)
+[    0.000000] OF: reserved mem: OVERLAP DETECTED!
+[    0.000000] opensbi@40f00000 (0x40f00000--0x40f80000) overlaps with mmode_resv0@40f40000 (0x40f40000--0x40f60000)
+[    0.000000] OF: reserved mem: 0x40f00000..0x40f3ffff (256 KiB) nomap non-reusable mmode_resv1@40f00000
+[    0.000000] OF: reserved mem: 0x40f00000..0x40f7ffff (512 KiB) map non-reusable opensbi@40f00000
+[    0.000000] OF: reserved mem: 0x40f40000..0x40f5ffff (128 KiB) nomap non-reusable mmode_resv0@40f40000
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000040000000-0x0000000047ffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x0000000040efffff]
+[    0.000000]   node   0: [mem 0x0000000040f00000-0x0000000040f5ffff]
+[    0.000000]   node   0: [mem 0x0000000040f60000-0x0000000047ffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x0000000047ffffff]
+[    0.000000] SBI HSM extension detected
+[    0.000000] riscv: base ISA extensions aim
+[    0.000000] riscv: ELF capabilities aim
+[    0.000000] percpu: Embedded 13 pages/cpu s22924 r8192 d22132 u53248
+[    0.000000] Kernel command line: console=liteuart earlycon=liteuart,0xf0001000 rootwait root=/dev/ram0 ip=192.168.1.50:192.168.1.100:192.168.1.100:255.255.255.0::eth0:off:::
+[    0.000000] Unknown kernel command line parameters "ip=192.168.1.50:192.168.1.100:192.168.1.100:255.255.255.0::eth0:off:::", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 8192 (order: 3, 32768 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 32768
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=32 to nr_cpu_ids=1.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] riscv-intc: 32 local interrupts mapped
+[    0.000000] riscv: providing IPIs using SBI IPI extension
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x114c1bade8, max_idle_ns: 440795203839 ns
+[    0.000053] sched_clock: 64 bits at 75MHz, resolution 13ns, wraps every 2199023255546ns
+[    0.010443] Calibrating delay loop (skipped), value calculated using timer frequency.. 150.00 BogoMIPS (lpj=750000)
+[    0.021036] pid_max: default: 32768 minimum: 301
+[    0.029395] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.036668] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.122302] ASID allocator using 9 bits (512 entries)
+[    0.134643] rcu: Hierarchical SRCU implementation.
+[    0.138585] rcu: 	Max phase no-delay instances is 1000.
+[    0.173562] smp: Bringing up secondary CPUs ...
+[    0.178049] smp: Brought up 1 node, 1 CPU
+[    0.183492] Memory: 114764K/131072K available (6779K kernel code, 568K rwdata, 1278K rodata, 269K init, 243K bss, 15848K reserved, 0K cma-reserved)
+[    0.210406] devtmpfs: initialized
+[    0.290122] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.300060] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.361478] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.383651] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.549440] cpu0: Ratio of byte access time to unaligned word access is 0.00, unaligned accesses are slow
+[    0.597459] platform soc: Fixed dependency cycle(s) with /soc/interrupt-controller@f0c00000
+[    0.634347] platform soc: Fixed dependency cycle(s) with /soc/interrupt-controller@f0c00000
+[    0.738192] pps_core: LinuxPPS API ver. 1 registered
+[    0.742358] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.752727] PTP clock support registered
+[    0.763405] FPGA manager framework
+[    0.795807] clocksource: Switched to clocksource riscv_clocksource
+[    0.874797] NET: Registered PF_INET protocol family
+[    0.886399] IP idents hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.908987] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.917930] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.925816] TCP established hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.933218] TCP bind hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.940923] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.948359] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.954623] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    1.004256] Unpacking initramfs...
+[    1.130689] workingset: timestamp_bits=30 max_order=15 bucket_order=0
+[    1.149030] io scheduler mq-deadline registered
+[    1.152803] io scheduler kyber registered
+[    1.158095] io scheduler bfq registered
+[    1.238442] riscv-plic: interrupt-controller@f0c00000: mapped 32 interrupts with 1 handlers for 2 contexts.
+[    1.278954] LiteX SoC Controller driver initialized
+[    1.296865] f0001000.serial: ttyLXU0 at MMIO 0x0 (irq = 12, base_baud = 0) is a liteuart
+[    1.310635] printk: legacy console [liteuart0] enabled
+[    1.310635] printk: legacy console [liteuart0] enabled
+[    1.320221] printk: legacy bootconsole [liteuart0] disabled
+[    1.320221] printk: legacy bootconsole [liteuart0] disabled
+[    1.536462] liteeth f0002800.mac eth0: irq 13 slots: tx 2 rx 2 size 2048
+[    1.545871] PPP generic driver version 2.4.2
+[    1.620124] i2c_dev: i2c /dev entries driver
+[    1.655437] NET: Registered PF_INET6 protocol family
+[    1.782571] Segment Routing with IPv6
+[    1.789114] In-situ OAM (IOAM) with IPv6
+[    1.794378] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.824029] NET: Registered PF_PACKET protocol family
+[    2.389136] litex-mmc f0004000.mmc: LiteX MMC controller initialized.
+[    3.061386] clk: Disabling unused clocks
+[   11.357653] Freeing initrd memory: 4864K
+[   11.369333] Freeing unused kernel image (initmem) memory: 268K
+[   11.374432] Kernel memory protection not selected by kernel config.
+[   11.381516] Run /init as init process
+mount: mounting devpts on /dev/pts failed: No such device
+Saving 256 bits of non-creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting network: OK
+Starting crond: OK
+crond[115]: crond (busybox 1.37.0) started, log level 8
+
+
+Welcome to Buildroot
+buildroot login: root
+                   __   _
+                  / /  (_)__  __ ____ __
+                 / /__/ / _ \/ // /\ \ /
+                /____/_/_//_/\_,_//_\_\
+                      / _ \/ _ \
+   __   _ __      _  _\___/_//_/         ___  _
+  / /  (_) /____ | |/_/__| | / /____ __ / _ \(_)__ _____  __
+ / /__/ / __/ -_)>  </___/ |/ / -_) \ // , _/ (_-</ __/ |/ /
+/____/_/\__/\__/_/|_|____|___/\__/_\_\/_/|_/_/___/\__/|___/
+                  / __/  |/  / _ \
+                 _\ \/ /|_/ / ___/
+                /___/_/  /_/_/
+  32-bit RISC-V Linux running on LiteX / VexRiscv-SMP.
+
+login[116]: root login on 'console'
+[01;32mroot@buildroot[00m:[01;34m~[00m# uname -a
+Linux buildroot 6.12.0 #1 SMP Sun Nov 22 22:12:22 +03 2026 riscv32 GNU/Linux
+[01;32mroot@buildroot[00m:[01;34m~[00m# lsmod
+Module                  Size  Used by    Not tainted
+[01;32mroot@buildroot[00m:[01;34m~[00m# tftp -g -r custom_periph.ko 192.168.1.100
+tftp: sendto: Network is unreachable
+[01;32mroot@buildroot[00m:[01;34m~[00m# ls /sys/class/net
+[1;36meth0[m  [1;36mlo[m    [1;36msit0[m
+[01;32mroot@buildroot[00m:[01;34m~[00m# ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:0
