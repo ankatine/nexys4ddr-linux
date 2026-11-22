@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * custom_periph_overlay.dts - adds CustomPeriph to the LiteX device tree.
+ *
+ * The address comes from build/nexys4ddr/csr.csv
+ * (csr_base,custom_periph,0xf0000800). If that changes, change it here.
+ *
+ * Compile:  dtc -q -@ -I dts -O dtb -o custom_periph.dtbo custom_periph_overlay.dts
+ * Apply:    fdtoverlay -i images/rv32.dtb -o images/rv32.dtb custom_periph.dtbo
+ */
+/dts-v1/;
+/plugin/;
+
+&{/soc} {
+	custom_periph: custom_periph@f0000800 {
+		compatible = "nexys4ddr,custom-periph";
+		reg = <0xf0000800 0x10>;	/* 4 registers x 4 bytes */
+		status = "okay";
+	};
+};
