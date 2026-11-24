@@ -1,0 +1,12 @@
+# /etc/network/interfaces - Nexys 4 DDR board (Linux-on-LiteX)
+# Brings up Ethernet automatically at boot with the same address the
+# BIOS uses for netboot. The PC (TFTP server) is 192.168.1.100.
+
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet static
+	address 192.168.1.50
+	netmask 255.255.255.0
+	gateway 192.168.1.1

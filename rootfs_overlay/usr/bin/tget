@@ -1,0 +1,14 @@
+#!/bin/sh
+# tget - fetch files from the PC's TFTP folder (C:\fpga\tftp) into /root.
+# Usage: tget custom_periph_drv.ko [more files...]
+SERVER=192.168.1.100
+cd /root || exit 1
+[ $# -eq 0 ] && { echo "usage: tget FILE..."; exit 1; }
+for f in "$@"; do
+	if tftp -g -r "$f" "$SERVER"; then
+		echo "got /root/$f"
+	else
+		echo "FAILED: $f (is Tftpd64 running and the file in C:\\fpga\\tftp?)"
+		exit 1
+	fi
+done
