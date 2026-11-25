@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
 /*
- * custom_periph.h - shared interface between the custom_periph driver
+ * shared interface between the custom_periph driver
  *                   and user-space programs (ioctl commands).
  *
  * Include this file from the driver AND from your C programs, so both

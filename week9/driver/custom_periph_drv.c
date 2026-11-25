@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * custom_periph_drv.c - Linux platform driver for the CustomPeriph block
+ * Linux platform driver for the CustomPeriph block
  *                       (32-bit counter, 16 LEDs, 16 switches) on the
  *                       Nexys 4 DDR running Linux-on-LiteX.
  *
