@@ -1,0 +1,38 @@
+#!/bin/sh
+#
+# S60custom_periph - load the CustomPeriph driver at boot.
+# Runs automatically after networking (S40network), like the other
+# /etc/init.d/S?? scripts. Manual use: /etc/init.d/S60custom_periph stop|start
+#
+
+MODULE=/root/custom_periph_drv.ko
+NAME=custom_periph_drv
+
+case "$1" in
+start)
+	printf "Loading custom_periph driver: "
+	if [ ! -f "$MODULE" ]; then
+		echo "FAIL ($MODULE missing)"
+		exit 1
+	fi
+	if insmod "$MODULE" 2>/dev/null && [ -e /dev/custom_periph ]; then
+		echo "OK"
+	else
+		echo "FAIL (see dmesg)"
+		exit 1
+	fi
+	;;
+stop)
+	printf "Unloading custom_periph driver: "
+	rmmod "$NAME" 2>/dev/null && echo "OK" || echo "FAIL"
+	;;
+restart)
+	"$0" stop
+	"$0" start
+	;;
+*)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+	;;
+esac
+exit 0
