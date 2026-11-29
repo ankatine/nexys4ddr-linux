@@ -5,19 +5,28 @@
  * Runs on the board in the serial terminal. Talks to the hardware only
  * through /dev/custom_periph and the ioctl commands in custom_periph.h.
  *
- * LED mode is chosen with the two top switches (SW15, SW14):
+ * Two kinds of control, switched with the k key:
+ *
+ * SWITCH control (default): the two top switches (SW15, SW14) choose the mode
  *   00  MIRROR    LEDs copy the switches
  *   01  BINARY    LEDs show the hardware counter in binary
- *                 (SW2..SW0 = speed)
- *   10  SCANNER   one light runs back and forth (SW2..SW0 = speed)
+ *   10  SCANNER   one light runs back and forth
  *   11  CPU LOAD  LEDs fill up as Linux gets busier
+ *   and SW2..SW0 set the speed of BINARY and SCANNER.
  *
- * Keys: q quit, c clear counter, s start/stop counter, p pause LED updates,
- *       r redraw the whole screen
+ * KEYBOARD control: the program decides, the switches are only read
+ *   1-5      choose the mode (5 = MANUAL: LEDs show a value you set)
+ *   + / -    speed 0..7
+ *   <- / ->  move the MANUAL pattern left / right (switches to MANUAL)
+ *   x        type a hex value, Enter sets it, Esc cancels (switches to MANUAL)
+ *
+ * Always: q quit, c clear counter, s start/stop counter, p pause LED updates,
+ *         r redraw the whole screen
  *
  * Build for the board with the Makefile; for a quick test on a PC:
  *   gcc -DCPMON_FAKE -o cpmon_fake cpmon.c   (simulated hardware)
  */
+#include <ctype.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
@@ -37,14 +46,24 @@
 #define DRAW_MS		100	/* screen refresh period (10 per second) */
 #define CPU_MS		500	/* CPU load sampling period */
 
-enum mode { MODE_MIRROR, MODE_BINARY, MODE_SCANNER, MODE_CPU };
-static const char *const mode_name[] = { "MIRROR", "BINARY", "SCANNER", "CPU LOAD" };
+enum mode { MODE_MIRROR, MODE_BINARY, MODE_SCANNER, MODE_CPU, MODE_MANUAL };
+static const char *const mode_name[] = { "MIRROR", "BINARY", "SCANNER", "CPU LOAD", "MANUAL" };
 static const char *const mode_help[] = {
 	"LEDs copy the switches",
-	"LEDs show the hardware counter (SW2..0 = speed)",
-	"one light runs back and forth (SW2..0 = speed)",
+	"LEDs show the hardware counter in binary",
+	"one light runs back and forth",
 	"LEDs fill up with Linux CPU load",
+	"LEDs show a value set from the keyboard",
 };
+
+/* Keyboard control state (k key). */
+static int kb_control;			/* 0 = switches decide, 1 = keyboard decides */
+static enum mode kb_mode = MODE_MANUAL;
+static unsigned int kb_speed = 3;	/* 0..7 */
+static uint32_t manual = 0x0001;	/* LED value in MANUAL mode */
+static int entering;			/* typing a hex value after x */
+static char hexbuf[5];
+static int hexlen;
 
 static volatile sig_atomic_t quit;
 static struct termios saved_tio;
@@ -250,10 +269,19 @@ static uint32_t cpu_bar(int pct)
 	return n >= 16 ? 0xFFFF : (1u << n) - 1;
 }
 
-static uint32_t leds_for_mode(enum mode m, uint32_t sw, uint32_t counter, int cpu)
+static uint32_t rotl16(uint32_t v)
 {
-	unsigned int speed = sw & 0x7;
+	return ((v << 1) | (v >> 15)) & 0xFFFF;
+}
 
+static uint32_t rotr16(uint32_t v)
+{
+	return ((v >> 1) | (v << 15)) & 0xFFFF;
+}
+
+static uint32_t leds_for_mode(enum mode m, uint32_t sw, uint32_t counter, int cpu,
+			      unsigned int speed)
+{
 	switch (m) {
 	case MODE_MIRROR:
 		return sw;
@@ -262,8 +290,10 @@ static uint32_t leds_for_mode(enum mode m, uint32_t sw, uint32_t counter, int cp
 	case MODE_SCANNER:
 		return scanner(counter, speed);
 	case MODE_CPU:
-	default:
 		return cpu_bar(cpu);
+	case MODE_MANUAL:
+	default:
+		return manual;
 	}
 }
 
@@ -275,7 +305,7 @@ static uint32_t leds_for_mode(enum mode m, uint32_t sw, uint32_t counter, int cp
 /* data on the 115200-baud serial console small, so 10 refreshes per    */
 /* second fit easily and the view lags less behind the LEDs.            */
 /* ------------------------------------------------------------------ */
-#define ROWS		12
+#define ROWS		13
 #define LINE_LEN	128
 
 static char shown[ROWS + 1][LINE_LEN];	/* what is on screen now, per row */
@@ -294,12 +324,13 @@ static void draw_static(void)
 	printf("\033[2J\033[H");
 	put_line(2,  " -------------------------------------------------------------------------");
 	put_line(10, " -------------------------------------------------------------------------");
-	put_line(11, " Modes: 00 MIRROR  01 BINARY  10 SCANNER  11 CPU LOAD   (SW2..0 = speed)");
-	put_line(12, " Keys:  q quit  c clear counter  s start/stop counter  p pause  r redraw");
+	put_line(11, " Switches  SW15..14: 00 MIRROR 01 BINARY 10 SCANNER 11 CPU   SW2..0 speed");
+	put_line(12, " Keyboard  1-5 mode (5 MANUAL)  +/- speed  <- -> move  x hex value");
+	put_line(13, " Keys      k switch/keyboard  q quit  c clear  s start/stop  p pause  r redraw");
 	fflush(stdout);
 }
 
-static void draw(enum mode m, uint32_t sw, uint32_t leds, uint32_t counter,
+static void draw(enum mode m, unsigned int speed, uint32_t sw, uint32_t leds, uint32_t counter,
 		 int running, int paused, int cpu, double rate, uint64_t up_ms,
 		 unsigned long sw_changes)
 {
@@ -313,8 +344,20 @@ static void draw(enum mode m, uint32_t sw, uint32_t leds, uint32_t counter,
 	put_line(3, l);
 	fmt_bits(l, sizeof(l), "LEDs", leds);
 	put_line(4, l);
-	snprintf(l, sizeof(l), " Mode      %-8s  (SW15..14 = %u%u)%s", mode_name[m],
-		 (sw >> 15) & 1, (sw >> 14) & 1, paused ? "   [LEDs PAUSED]" : "");
+	if (entering)
+		snprintf(l, sizeof(l), " Control   KEYBOARD   hex value: %s_   (Enter = set, Esc = cancel)",
+			 hexbuf);
+	else if (kb_control)
+		snprintf(l, sizeof(l), " Control   KEYBOARD   speed %u        (k = back to switches)", speed);
+	else
+		snprintf(l, sizeof(l), " Control   SWITCHES   speed %u        (k = keyboard control)", speed);
+	put_line(5, l);
+	if (kb_control)
+		snprintf(l, sizeof(l), " Mode      %-8s  (keyboard)%s", mode_name[m],
+			 paused ? "   [LEDs PAUSED]" : "");
+	else
+		snprintf(l, sizeof(l), " Mode      %-8s  (SW15..14 = %u%u)%s", mode_name[m],
+			 (sw >> 15) & 1, (sw >> 14) & 1, paused ? "   [LEDs PAUSED]" : "");
 	put_line(6, l);
 	snprintf(l, sizeof(l), "           %s", mode_help[m]);
 	put_line(7, l);
@@ -324,7 +367,7 @@ static void draw(enum mode m, uint32_t sw, uint32_t leds, uint32_t counter,
 	snprintf(l, sizeof(l), " Linux     CPU load %3d %%     LED updates %6.0f /s    switch changes %lu",
 		 cpu, rate, sw_changes);
 	put_line(9, l);
-	printf("\033[13;1H");		/* park the cursor below the dashboard */
+	printf("\033[14;1H");		/* park the cursor below the dashboard */
 	fflush(stdout);
 }
 
@@ -336,6 +379,7 @@ int main(void)
 	int running = 1, paused = 0, cpu = 0, key;
 	double rate = 0;
 	enum mode m = MODE_MIRROR;
+	unsigned int speed = 0;
 
 	if (hw_open() < 0) {
 		fprintf(stderr, "cannot open %s: %s (is the driver loaded?)\n",
@@ -358,6 +402,35 @@ int main(void)
 
 		/* keyboard */
 		while ((key = read_key()) >= 0) {
+			if (key == 27) {	/* Esc, or the start of an arrow key: ESC [ C / ESC [ D */
+				int k2, k3;
+
+				sleep_ms(5);	/* let the rest of the sequence arrive */
+				k2 = read_key();
+				k3 = read_key();
+				if (k2 == '[' && (k3 == 'C' || k3 == 'D') && kb_control) {
+					kb_mode = MODE_MANUAL;
+					if (manual == 0)
+						manual = 0x0001;
+					manual = (k3 == 'D') ? rotl16(manual) : rotr16(manual);
+				} else if (entering) {
+					entering = 0;		/* plain Esc cancels */
+				}
+				continue;
+			}
+			if (entering) {		/* typing a hex value */
+				if (isxdigit(key) && hexlen < 4) {
+					hexbuf[hexlen++] = (char)toupper(key);
+					hexbuf[hexlen] = '\0';
+				} else if ((key == 127 || key == 8) && hexlen > 0) {
+					hexbuf[--hexlen] = '\0';	/* Backspace */
+				} else if (key == '\r' || key == '\n') {
+					if (hexlen > 0)
+						manual = (uint32_t)strtoul(hexbuf, NULL, 16) & 0xFFFF;
+					entering = 0;
+				}
+				continue;
+			}
 			switch (key) {
 			case 'q': case 'Q':
 				quit = 1;
@@ -375,6 +448,33 @@ int main(void)
 			case 'r': case 'R':		/* redraw everything */
 				draw_static();
 				break;
+			case 'k': case 'K':		/* switch / keyboard control */
+				kb_control = !kb_control;
+				if (kb_control) {	/* start from what the switches showed */
+					kb_mode = m;
+					kb_speed = sw & 0x7;
+				}
+				break;
+			case '1': case '2': case '3': case '4': case '5':
+				if (kb_control)
+					kb_mode = (enum mode)(key - '1');
+				break;
+			case '+': case '=':
+				if (kb_control && kb_speed < 7)
+					kb_speed++;
+				break;
+			case '-': case '_':
+				if (kb_control && kb_speed > 0)
+					kb_speed--;
+				break;
+			case 'x': case 'X':
+				if (kb_control) {
+					kb_mode = MODE_MANUAL;
+					entering = 1;
+					hexlen = 0;
+					hexbuf[0] = '\0';
+				}
+				break;
 			}
 		}
 
@@ -386,7 +486,13 @@ int main(void)
 				sw_changes++;
 			last_sw = sw;
 		}
-		m = (enum mode)((sw >> 14) & 0x3);
+		if (kb_control) {
+			m = kb_mode;
+			speed = kb_speed;
+		} else {
+			m = (enum mode)((sw >> 14) & 0x3);
+			speed = sw & 0x7;
+		}
 
 		if (t - t_cpu >= CPU_MS) {
 			cpu = cpu_load_percent();
@@ -394,7 +500,7 @@ int main(void)
 		}
 
 		if (!paused) {
-			leds = leds_for_mode(m, sw, counter, cpu);
+			leds = leds_for_mode(m, sw, counter, cpu, speed);
 			hw_set_leds(leds);
 			loops++;
 		}
@@ -406,7 +512,7 @@ int main(void)
 			t_rate = t;
 		}
 		if (t - t_draw >= DRAW_MS) {
-			draw(m, sw, leds, counter, running, paused, cpu, rate, t - t_start, sw_changes);
+			draw(m, speed, sw, leds, counter, running, paused, cpu, rate, t - t_start, sw_changes);
 			t_draw = t;
 		}
 

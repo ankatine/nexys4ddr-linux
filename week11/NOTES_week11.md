@@ -2,7 +2,10 @@
 
 ## Summary
 
-`cpmon` is a live terminal dashboard that runs on the board. It shows the switches, LEDs and counter, and drives the LEDs in four modes chosen with the two top switches.
+`cpmon` is a live terminal dashboard that runs on the board. It shows the switches, LEDs and counter, and drives the LEDs in five modes.
+
+- In SWITCH control, the two top switches choose the mode (hardware drives software).
+- In KEYBOARD control (`k` key), the program chooses the mode and can set any LED pattern (software drives hardware).
 
 - It uses only `/dev/custom_periph` and the ioctl interface (`custom_periph.h`), so the week 9 driver is the only way it touches the hardware.
 - The driver now loads automatically at boot.
@@ -15,7 +18,8 @@
 | Live dashboard | Switches and LEDs drawn as boxes in board order (bit 15 left). Also shows the mode, the counter (ticks and seconds, running/STOPPED), the Linux CPU load, the LED update rate, switch changes and the app uptime. |
 | LED modes (SW15..14) | `00` MIRROR: the LEDs copy the switches.<br>`01` BINARY: the hardware counter in binary, `(counter >> (26 − speed)) & 0xFFFF`. The LSB toggles at ≈0.56–72 Hz.<br>`10` SCANNER: one light runs back and forth, one step every 2^(24−speed) ticks, ≈4.5–570 steps/s.<br>`11` CPU LOAD: a bar of 0–16 LEDs from `/proc/stat`. |
 | Speed (SW2..0) | Speed for BINARY and SCANNER (0 = slow, 7 = fast) |
-| Keys (raw terminal, no Enter) | `q` quit (LEDs off, terminal restored), `c` clear counter, `s` start/stop counter, `p` pause LED updates, `r` redraw the screen |
+| KEYBOARD control (`k`, added 2026-11-29) | `1`–`5` choose the mode, the switches are only read.<br>`+`/`-` set the speed (0–7).<br>`5` MANUAL: the LEDs show a value set from the program.<br>`←`/`→` rotate the MANUAL pattern (arrow keys arrive as `ESC [ D` / `ESC [ C`).<br>`x` + up to 4 hex digits + Enter sets the value; Esc cancels; Backspace deletes. |
+| Keys (raw terminal, no Enter) | `q` quit (LEDs off, terminal restored), `c` clear counter, `s` start/stop counter, `p` pause LED updates, `r` redraw the screen, `k` switch/keyboard control |
 | Signals | Ctrl+C / SIGTERM exit cleanly and restore the terminal |
 | PC test build | `gcc -DCPMON_FAKE` simulates the registers, so the screen can be checked on a PC without the board |
 
@@ -90,7 +94,8 @@ To make a new build permanent, copy the `.ko` into `rootfs_overlay/root/` and ru
 | 4 | cpmon: MIRROR | 30 s | Flip switches; the LEDs on the board and the boxes on the screen follow. |
 | 5 | cpmon: BINARY and SCANNER | 40 s | SW14 up: binary counting, then change the speed with SW2..0. SW15 up: the running light. |
 | 6 | cpmon: CPU LOAD | 30 s | Quit, run `yes > /dev/null &`, start `cpmon` again with both top switches up. The bar fills. Then quit and `kill %1`. |
-| 7 | Keys | 15 s | `s` stops the counter (BINARY freezes), `c` clears it, `p` pauses the LEDs. |
+| 7 | Keyboard control | 40 s | Press `k`. Then `5` for MANUAL, `←`/`→` to move the light, `x A5A5` + Enter. Then `2` with `+`/`-` changes the BINARY speed from the keyboard. "Now software controls the hardware." Press `k` to hand control back to the switches. |
+| 7b | Counter keys | 15 s | `s` stops the counter (BINARY freezes), `c` clears it, `p` pauses the LEDs. |
 | 8 | Self-test | 20 s | `cp_selftest` ends with 16/16 PASS (set SW15+SW0 when asked). |
 | 9 | Close | 10 s | "Full stack: Migen hardware → LiteX SoC → device tree → platform driver → user-space app." |
 
