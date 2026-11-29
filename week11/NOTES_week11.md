@@ -67,6 +67,7 @@ The init script must be executable (`-rwxr-xr-x`), otherwise init skips it.
 - All four modes and the speed switches work as described.
 - All keys work.
 - CPU LOAD reacts to a background load (`yes > /dev/null &`).
+- KEYBOARD control (2026-11-29): `k`, modes `1`–`5`, `+`/`-` speed, MANUAL with the arrow keys and `x` hex entry all work through litex_term on the board. `k` hands control back to the switches.
 - The smoother screen was checked by eye: it is noticeably more responsive in BINARY and SCANNER at high speed.
 - The LED update rate on the board is **≈88 /s**, not the ≈480 /s seen in the PC simulation.
   - The loop asks for a 2 ms sleep, but Linux on the board only wakes sleeping tasks at its timer tick, so each sleep actually lasts ≈11 ms. This is the same effect `cp_test second` measured in week 10.
