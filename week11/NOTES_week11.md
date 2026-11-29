@@ -85,21 +85,17 @@ insmod /root/custom_periph_drv.ko
 
 To make a new build permanent, copy the `.ko` into `rootfs_overlay/root/` and run Buildroot `make` again.
 
-## Demo video plan (next)
+## Demo video (done, 2026-11-29)
 
-| # | Shot | Length | What to show / say |
-|---|------|--------|--------------------|
-| 1 | Title | 10 s | "Custom peripheral and Linux driver on a RISC-V SoC, Nexys 4 DDR" |
-| 2 | Network boot | 30 s | CPU RESET → Esc → `netboot`. Linux arrives in seconds. Point at `Loading custom_periph driver: OK`. |
-| 3 | Driver evidence | 20 s | `dmesg \| grep custom_periph` shows the probe line, with the address from the device tree. Also show `ls -l /dev/custom_periph`. |
-| 4 | cpmon: MIRROR | 30 s | Flip switches; the LEDs on the board and the boxes on the screen follow. |
-| 5 | cpmon: BINARY and SCANNER | 40 s | SW14 up: binary counting, then change the speed with SW2..0. SW15 up: the running light. |
-| 6 | cpmon: CPU LOAD | 30 s | Quit, run `yes > /dev/null &`, start `cpmon` again with both top switches up. The bar fills. Then quit and `kill %1`. |
-| 7 | Keyboard control | 40 s | Press `k`. Then `5` for MANUAL, `←`/`→` to move the light, `x A5A5` + Enter. Then `2` with `+`/`-` changes the BINARY speed from the keyboard. "Now software controls the hardware." Press `k` to hand control back to the switches. |
-| 7b | Counter keys | 15 s | `s` stops the counter (BINARY freezes), `c` clears it, `p` pauses the LEDs. |
-| 8 | Self-test | 20 s | `cp_selftest` ends with 16/16 PASS (set SW15+SW0 when asked). |
-| 9 | Close | 10 s | "Full stack: Migen hardware → LiteX SoC → device tree → platform driver → user-space app." |
+File: `research_vid.mov`, about 6:40, recorded in four takes (A–D) and edited in Clipchamp. Terminal screen capture next to a webcam view of the board; NohBoard shows the key presses in part 3.
 
-- Film the screen and the board together, using a phone for the LEDs and screen capture for the terminal.
-- Make the terminal font large.
-- Record the clips separately, then cut them together.
+| Time | Part | What it shows |
+|------|------|---------------|
+| 0:00 | Title | "CustomPeriph on a RISC-V Linux SoC · Nexys 4 DDR · LiteX · VexRiscv · Linux 6.12" |
+| 0:06 | 1 · Boot and driver | usbipd attach, litex_term, `netboot` (Linux over Ethernet), `Loading custom_periph driver: OK`, the probe line at 0xf0000800 (`dmesg`), the device tree `compatible` entry, `ls -l /dev/custom_periph` |
+| 2:48 | 2 · The board drives the program | cpmon MIRROR, BINARY and SCANNER with the SW2..0 speed, CPU LOAD at idle, 100 % (`yes > /dev/null &`) and back after `kill %1` |
+| 4:48 | 3 · The program drives the board | `k` keyboard control, MANUAL with the arrow keys, `x A5A5`, BINARY speed with `+`/`-`, `s` stop, `c` clear, `p` pause, `k` back to the switches |
+| 6:24 | 4 · Verification | `cp_selftest`: 16/16 checks passed |
+| 6:39 | Close | "Migen hardware → LiteX SoC → device tree → Linux driver → user-space app" |
+
+**Week 11 complete.**
