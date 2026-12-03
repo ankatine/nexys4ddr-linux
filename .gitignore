@@ -1,9 +1,49 @@
+# Python
 __pycache__/
+*.pyc
+
+# Simulation output (regenerate with test_custom_periph.py)
 *.vcd
+
+# Kernel module build output
 *.o
+*.ko
 *.mod
 *.mod.c
+*.cmd
 .*.cmd
 Module.symvers
 modules.order
+.tmp_versions/
+
+# Compiled user programs
+week10/apps/cp_test
+week10/apps/cp_selftest
+week11/app/cpmon
+rootfs_overlay/usr/bin/cpmon
+rootfs_overlay/usr/bin/cp_test
+rootfs_overlay/usr/bin/cp_selftest
+rootfs_overlay/root/*.ko
+
+# Build outputs and large binaries
+build/
+images/
+*.bit
+*.bin
+*.dtb
 *.dtbo
+*.cpio
+*.cpio.gz
+Image
+
+# Videos and archives
+*.mov
+*.mp4
+*.zip
+*.tgz
+
+# Editor / OS
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
