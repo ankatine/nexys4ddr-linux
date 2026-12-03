@@ -7,7 +7,9 @@ Migen hardware  →  LiteX SoC  →  device tree  →  Linux driver  →  user-s
 custom_periph.py   Vivado build   overlay .dts     /dev/custom_periph   cpmon, cp_test, cp_selftest
 ```
 
-**Demo video:** https://youtu.be/2g4RFgvTPtU
+**Demo video (6:40)**, click to watch on YouTube:
+
+[![Demo video: custom peripheral and Linux driver on the Nexys 4 DDR](https://img.youtube.com/vi/2g4RFgvTPtU/hqdefault.jpg)](https://youtu.be/2g4RFgvTPtU)
 
 > Status: hardware, driver and app complete and tested on the board. Utilization report and final write-up in progress.
 
