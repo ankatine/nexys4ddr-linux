@@ -87,7 +87,7 @@ To make a new build permanent, copy the `.ko` into `rootfs_overlay/root/` and ru
 
 ## Demo video (done, 2026-11-29)
 
-File: `research_vid.mov`, about 6:40, recorded in four takes (A–D) and edited in Clipchamp. Terminal screen capture next to a webcam view of the board; NohBoard shows the key presses in part 3.
+Video: https://youtu.be/2g4RFgvTPtU (unlisted). File: `research_sunum.mp4`, about 6:40, recorded in four takes (A–D) and edited in Clipchamp. Terminal screen capture next to a webcam view of the board; NohBoard shows the key presses in part 3.
 
 | Time | Part | What it shows |
 |------|------|---------------|

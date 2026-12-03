@@ -7,7 +7,7 @@ Migen hardware  →  LiteX SoC  →  device tree  →  Linux driver  →  user-s
 custom_periph.py   Vivado build   overlay .dts     /dev/custom_periph   cpmon, cp_test, cp_selftest
 ```
 
-**Demo video:** _link coming soon_
+**Demo video:** https://youtu.be/2g4RFgvTPtU
 
 > Status: hardware, driver and app complete and tested on the board. Utilization report and final write-up in progress.
 
