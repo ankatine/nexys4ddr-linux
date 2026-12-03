@@ -13,7 +13,7 @@ custom_periph.py   Vivado build   overlay .dts     /dev/custom_periph   cpmon, c
 
 Video link: https://youtu.be/2g4RFgvTPtU
 
-> Status: hardware, driver and app complete and tested on the board. Utilization report and final write-up in progress.
+> Status: hardware, driver and app complete and tested on the board. 
 
 ## Highlights
 
