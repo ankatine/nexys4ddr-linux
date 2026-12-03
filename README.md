@@ -11,6 +11,8 @@ custom_periph.py   Vivado build   overlay .dts     /dev/custom_periph   cpmon, c
 
 [![Demo video: custom peripheral and Linux driver on the Nexys 4 DDR](https://img.youtube.com/vi/2g4RFgvTPtU/hqdefault.jpg)](https://youtu.be/2g4RFgvTPtU)
 
+Video link: https://youtu.be/2g4RFgvTPtU
+
 > Status: hardware, driver and app complete and tested on the board. Utilization report and final write-up in progress.
 
 ## Highlights
