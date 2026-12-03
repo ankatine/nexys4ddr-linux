@@ -37,14 +37,16 @@ custom_periph.py   Vivado build   overlay .dts     /dev/custom_periph   cpmon, c
 
 | Folder | Contents |
 |---|---|
-| `phase2/` | The Migen peripheral (`custom_periph.py`), its testbench, the SoC integration patch, the register map (`REGISTERS.md`) and the week 5–6 notes |
-| `week8/` | Buildroot setup, a minimal "hello" kernel module, and the device tree overlay (`dt/`) |
+| `phase1/` | Booting the prebuilt Linux-on-LiteX image (notes, image lists, checksums) |
+| `week4/` | The first full SoC build in Vivado: timing and utilization reports, CSR map, BIOS log |
+| `phase2/` | The Migen peripheral (`custom_periph.py`), its testbench, the SoC integration patch, the register map (`REGISTERS.md`), simulation screenshots, the week 6 build reports and the week 5–6 notes |
+| `week8/` | Buildroot setup and build log, a minimal "hello" kernel module, the device tree overlay (`dt/`) and the network-boot notes |
 | `week9/driver/` | The platform driver (`custom_periph_drv.c`), the shared ioctl header (`custom_periph.h`) and its Makefile |
-| `week10/apps/` | `cp_test` and `cp_selftest`, plus the driver documentation (`DRIVER.md`) |
+| `week10/` | The driver documentation (`DRIVER.md`), and `cp_test` and `cp_selftest` in `apps/` |
 | `week11/app/` | `cpmon`, the dashboard app |
 | `rootfs_overlay/` | Files added to the board's root filesystem: the boot script that loads the driver, the network config, helper scripts |
 
-Each week folder has a `NOTES_weekN.md` with the steps, results and problems solved.
+Most folders have a `NOTES` file with the steps, results and problems solved.
 
 ## How it fits together
 

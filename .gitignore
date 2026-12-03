@@ -47,3 +47,4 @@ Image
 *.swp
 .DS_Store
 Thumbs.db
+week8/buildroot_build.log
